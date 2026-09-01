@@ -1018,6 +1018,7 @@ body.no-scroll { overflow: hidden; }
 .footer-logo {
     height: 44px;
     width: auto;
+    align-self: flex-start;
 }
 
 .footer-brand p {
