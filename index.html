@@ -1,92 +1,346 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Three Bounds — Pitch</title>
-<link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three Bounds | Automatización e IA para empresas que quieren liderar</title>
+    <meta name="description" content="Construimos software, agentes IA y sistemas de crecimiento para empresas en LATAM. De la idea al resultado medible.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/LogoThreeBounds.png">
 </head>
-<body>
+<body class="no-scroll">
 
-<nav class="progress" id="progress" aria-label="Progreso del pitch"></nav>
-
-<button class="notes-toggle" id="notesToggle" aria-label="Notas del presentador">P</button>
-<div class="presenter-notes" id="presenterNotes"></div>
-
-<div class="gridview" id="gridView" aria-hidden="true"></div>
-
-<main id="deck">
-
-  <section class="slide" id="hero" data-note="0:00 — Gancho: contrato de $7M con transportadora que operaba en Excel y papel.">
-    <div class="slide-inner">
-      <img src="assets/LogoThreeBoundsDark.png" alt="Three Bounds" class="hero-logo">
-      <h1 class="display huge">Three Bounds</h1>
-      <p class="body secondary">Automatización de operaciones con IA para pymes que hoy trabajan en Excel y papel</p>
+    <!-- SPLASH SCREEN -->
+    <div id="splash-bg" class="splash-screen">
+        <img src="assets/LogoThreeBoundsDark.png" alt="ThreeBounds" id="splash-logo" class="splash-logo-img">
+        <p id="splash-text" class="splash-text">Three Bounds</p>
     </div>
-  </section>
 
-  <section class="slide" id="problema" data-note="0:25 — 70% de pymes LATAM con baja madurez digital; ~2.000 empresas de transporte formales en Colombia.">
-    <div class="slide-inner">
-      <p class="display cifra">70<span class="unit">%</span></p>
-      <p class="body secondary">de las pymes en Latinoamérica opera con baja madurez digital</p>
-      <hr class="hairline">
-      <p class="body support">~2.000 empresas formales de transporte de carga en Colombia — la mayoría, en Excel</p>
-    </div>
-  </section>
-
-  <section class="slide" id="prueba" data-note="0:55 — Caso real: plataforma para transportadora, 4 socios, uso diario, cierre en 1 mes.">
-    <div class="slide-inner">
-      <p class="display cifra">$7.000.000 <span class="unit">COP</span></p>
-      <p class="body secondary">Plataforma de automatización de flujo operativo, en uso diario por los 4 socios de una empresa de transporte de carga</p>
-      <hr class="hairline">
-      <p class="body support">Cierre de venta: 1 mes — Canal: referido de confianza</p>
-    </div>
-  </section>
-
-  <section class="slide" id="mercado" data-note="2:00 — SAM 1.300-1.600 empresas + sector adyacente de distribución/última milla.">
-    <div class="slide-inner">
-      <p class="display cifra">1.300<span class="unit">–</span>1.600</p>
-      <p class="body secondary">pymes familiares de transporte y logística en Colombia con este mismo perfil operativo</p>
-      <hr class="hairline">
-      <p class="body support">Mismo patrón replicable en distribución y mensajería de última milla</p>
-    </div>
-  </section>
-
-  <section class="slide" id="foco" data-note="2:45 — Autocrítica: antes sin foco (rango $30K-$7M), ahora enfocados.">
-    <div class="slide-inner">
-      <p class="display cifra muted">$30.000 <span class="arrow">↘</span> $7.000.000</p>
-      <p class="body secondary">Ese rango era el problema. Hoy construimos sobre lo que sí funcionó.</p>
-    </div>
-  </section>
-
-  <section class="slide" id="equipo" data-note="3:30 — Presentación de los fundadores con un hecho concreto cada uno.">
-    <div class="slide-inner">
-      <div class="team-grid">
-        <div class="team-member">
-          <p class="display name">Julian Cristancho</p>
-          <p class="body role">Fundador — ventas y desarrollo</p>
-          <p class="body fact">Cerró el contrato de $7.000.000 COP</p>
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="logo-link">
+                <img src="assets/LogoThreeBoundsDark.png" alt="ThreeBounds" id="nav-logo" class="nav-logo-img">
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#problema">El problema</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#proceso">Cómo trabajamos</a></li>
+                <li><a href="#casos">Casos reales</a></li>
+            </ul>
+            <a href="https://wa.me/573196405681?text=Hola%2C%20quiero%20saber%20c%C3%B3mo%20pueden%20ayudarme" target="_blank" rel="noopener" class="nav-cta">
+                Hablar con nosotros
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-        <div class="team-member">
-          <p class="display name">Cristian Reinales</p>
-          <p class="body role">Desarrollo</p>
-          <p class="body fact">En negociación con una distribuidora de licores — segundo cliente</p>
+    </nav>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero-section">
+        <div class="hero-bg-grid"></div>
+        <div class="hero-orb hero-orb--1"></div>
+        <div class="hero-orb hero-orb--2"></div>
+        <div class="container hero-container">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Agencia de tecnología · Colombia
+            </div>
+            <h1 class="hero-title">
+                Tu empresa pierde dinero<br>
+                <span class="hero-title--accent">haciendo a mano</span><br>
+                lo que puede automatizar.
+            </h1>
+            <p class="hero-sub">
+                Construimos software, agentes IA y sistemas digitales que liberan a tu equipo de tareas repetitivas y te ayudan a cerrar más clientes — sin contratar más gente.
+            </p>
+            <div class="hero-actions">
+                <a href="https://wa.me/573196405681?text=Hola%2C%20quiero%20saber%20c%C3%B3mo%20pueden%20ayudarme" target="_blank" rel="noopener" class="btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.557 4.117 1.529 5.845L.057 23.267a.5.5 0 0 0 .676.597l5.652-2.01A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.66-.524-5.174-1.435l-.369-.22-3.815 1.358 1.234-3.696-.238-.381A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                    Quiero una llamada gratuita
+                </a>
+                <a href="#casos" class="btn-ghost">Ver resultados reales →</a>
+            </div>
+            <div class="hero-social-proof">
+                <div class="proof-item">
+                    <strong>1</strong> cliente digitalizado 100%
+                </div>
+                <div class="proof-sep"></div>
+                <div class="proof-item">
+                    <strong>3x</strong> eficiencia operativa
+                </div>
+                <div class="proof-sep"></div>
+                <div class="proof-item">
+                    <strong>0</strong> procesos manuales
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
+        <div class="hero-scroll-hint">
+            <span>scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
 
-  <section class="slide" id="cierre" data-note="4:15 — Ya cobramos, ya entregamos, ya sabemos a quién vender. Pedimos respaldo para acelerar.">
-    <div class="slide-inner">
-      <img src="assets/LogoThreeBoundsDark.png" alt="Three Bounds" class="hero-logo small">
-      <h1 class="display huge">Three Bounds</h1>
-      <p class="body secondary">Un negocio que ya cobró, ya entregó, y ya sabe a quién vender los próximos 15 clientes</p>
-    </div>
-  </section>
+    <!-- SECCIÓN PROBLEMA -->
+    <section id="problema" class="problem-section">
+        <div class="container">
+            <p class="section-eyebrow">// El problema real</p>
+            <h2 class="section-title">¿Tu equipo todavía hace <span class="text-accent">esto</span>?</h2>
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="pain-icon">⏳</div>
+                    <h3>Tareas repetitivas manuales</h3>
+                    <p>Copiar datos entre sistemas, hacer seguimiento por WhatsApp uno por uno, generar reportes a mano cada semana.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon">📉</div>
+                    <h3>Leads que se enfrían solos</h3>
+                    <p>Un cliente interesado te escribe y nadie responde en las primeras 2 horas. Ese cliente ya contrató con la competencia.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon">🧩</div>
+                    <h3>Sistemas que no se hablan</h3>
+                    <p>Tu CRM, tu facturación, tu inventario y tu WhatsApp viven en mundos separados. Tu equipo es el pegamento humano.</p>
+                </div>
+                <div class="pain-card">
+                    <div class="pain-icon">💸</div>
+                    <h3>Crecer = contratar más gente</h3>
+                    <p>Cada vez que sube el volumen, la solución es contratar. Pero el margen no aguanta y los errores se multiplican.</p>
+                </div>
+            </div>
+            <div class="problem-cta">
+                <p>Si alguno de estos te suena familiar, hay una solución más inteligente.</p>
+                <a href="https://wa.me/573196405681?text=Hola%2C%20tengo%20un%20problema%20en%20mi%20empresa%20y%20quiero%20ver%20c%C3%B3mo%20pueden%20ayudarme" target="_blank" rel="noopener" class="btn-outline">Hablemos de tu caso específico →</a>
+            </div>
+        </div>
+    </section>
 
-</main>
+    <!-- SECCIÓN SERVICIOS -->
+    <section id="servicios" class="services-section">
+        <div class="container">
+            <p class="section-eyebrow">// Lo que construimos</p>
+            <h2 class="section-title">Tres maneras de <span class="text-accent">transformar</span> tu operación</h2>
+            <p class="section-sub">No vendemos horas. Entregamos sistemas que trabajan por ti.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-number">01</div>
+                    <div class="service-icon-wrap">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                    </div>
+                    <h3>Software a la medida</h3>
+                    <p>Plataformas y sistemas construidos exactamente para tus procesos. Sin plantillas genéricas. Sin pagar por funciones que no usas.</p>
+                    <ul class="service-list">
+                        <li>Desarrollo web y móvil completo</li>
+                        <li>Integraciones entre sistemas existentes</li>
+                        <li>Dashboards y reportes en tiempo real</li>
+                        <li>Infraestructura escalable en la nube</li>
+                    </ul>
+                    <div class="service-outcome">
+                        <span class="outcome-label">Resultado típico:</span>
+                        <span class="outcome-value">Digitalización 100% de operaciones</span>
+                    </div>
+                </div>
+                <div class="service-card service-card--featured">
+                    <div class="service-badge">Más solicitado</div>
+                    <div class="service-number">02</div>
+                    <div class="service-icon-wrap">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="1"/></svg>
+                    </div>
+                    <h3>Agentes IA que trabajan 24/7</h3>
+                    <p>Bots y agentes inteligentes que responden clientes, califican leads, generan documentos y automatizan flujos — sin descanso, sin errores humanos.</p>
+                    <ul class="service-list">
+                        <li>Atención al cliente automatizada (WhatsApp, web)</li>
+                        <li>Calificación y seguimiento de leads con IA</li>
+                        <li>Automatización de flujos con n8n / Make</li>
+                        <li>Agentes entrenados con tus datos propios</li>
+                    </ul>
+                    <div class="service-outcome">
+                        <span class="outcome-label">Resultado típico:</span>
+                        <span class="outcome-value">-70% tiempo en tareas operativas</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-number">03</div>
+                    <div class="service-icon-wrap">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                    </div>
+                    <h3>Sistemas de crecimiento</h3>
+                    <p>Embudos de venta, landing pages de alta conversión y automatizaciones de marketing que llenan tu pipeline sin depender de una agencia de pauta mes a mes.</p>
+                    <ul class="service-list">
+                        <li>Landing pages diseñadas para convertir</li>
+                        <li>Email marketing y secuencias automatizadas</li>
+                        <li>Seguimiento automático de prospectos</li>
+                        <li>Métricas y análisis de conversión</li>
+                    </ul>
+                    <div class="service-outcome">
+                        <span class="outcome-label">Resultado típico:</span>
+                        <span class="outcome-value">Más cierres con el mismo equipo</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<script src="deck.js"></script>
+    <!-- SECCIÓN PROCESO -->
+    <section id="proceso" class="process-section">
+        <div class="container">
+            <p class="section-eyebrow">// Cómo trabajamos</p>
+            <h2 class="section-title">Sin reuniones eternas.<br><span class="text-accent">Sin sorpresas.</span></h2>
+            <p class="section-sub">Desde la primera llamada hasta el sistema funcionando, así es nuestro proceso.</p>
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Diagnóstico gratuito</h3>
+                        <p>Una llamada de 30 minutos para entender tu operación, identificar dónde se pierde tiempo y dinero, y ver si somos el equipo adecuado para ti.</p>
+                        <span class="step-time">30 min · Sin compromiso</span>
+                    </div>
+                </div>
+                <div class="process-connector"></div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Propuesta concreta</h3>
+                        <p>Te enviamos un documento con exactamente qué vamos a construir, cuánto tiempo toma y cuál es la inversión. Sin letra pequeña.</p>
+                        <span class="step-time">48 horas después</span>
+                    </div>
+                </div>
+                <div class="process-connector"></div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Construcción y entrega</h3>
+                        <p>Trabajamos en sprints cortos. Cada semana ves avances reales. Al final recibes el sistema funcionando, documentado y con soporte incluido.</p>
+                        <span class="step-time">Resultados desde semana 1</span>
+                    </div>
+                </div>
+            </div>
+            <div class="process-cta">
+                <a href="https://wa.me/573196405681?text=Hola%2C%20quiero%20agendar%20el%20diagn%C3%B3stico%20gratuito" target="_blank" rel="noopener" class="btn-primary">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.557 4.117 1.529 5.845L.057 23.267a.5.5 0 0 0 .676.597l5.652-2.01A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.66-.524-5.174-1.435l-.369-.22-3.815 1.358 1.234-3.696-.238-.381A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                    Agendar diagnóstico gratuito
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CASOS REALES -->
+    <section id="casos" class="cases-section">
+        <div class="container">
+            <p class="section-eyebrow">// Resultados reales</p>
+            <h2 class="section-title">Lo que logramos con <span class="text-accent">Gente Creativa</span></h2>
+            <div class="case-study">
+                <div class="case-before-after">
+                    <div class="case-col case-col--before">
+                        <div class="case-label case-label--before">Antes</div>
+                        <ul class="case-list case-list--before">
+                            <li>Toda la documentación en papel o Excel</li>
+                            <li>Procesos internos sin estandarizar</li>
+                            <li>Sin visibilidad del estado de proyectos</li>
+                            <li>Equipo perdiendo horas buscando información</li>
+                            <li>Sin presencia digital profesional</li>
+                        </ul>
+                    </div>
+                    <div class="case-arrow">→</div>
+                    <div class="case-col case-col--after">
+                        <div class="case-label case-label--after">Después</div>
+                        <ul class="case-list case-list--after">
+                            <li>Plataforma interna 100% digital</li>
+                            <li>Flujos estandarizados y automatizados</li>
+                            <li>Dashboard de proyectos en tiempo real</li>
+                            <li>Información centralizada, siempre disponible</li>
+                            <li>Identidad digital y web profesional</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="case-metrics">
+                    <div class="case-metric">
+                        <span class="metric-num">100%</span>
+                        <span class="metric-desc">operaciones digitalizadas</span>
+                    </div>
+                    <div class="case-metric">
+                        <span class="metric-num">3×</span>
+                        <span class="metric-desc">más eficiencia del equipo</span>
+                    </div>
+                    <div class="case-metric">
+                        <span class="metric-num">0</span>
+                        <span class="metric-desc">procesos manuales restantes</span>
+                    </div>
+                </div>
+                <div class="case-quote">
+                    <p>"De cero a un ecosistema digital completo. Three Bounds diseñó nuestra identidad online y construyó la plataforma que digitalizó el 100% de nuestras operaciones documentales."</p>
+                    <span class="quote-source">— Gente Creativa</span>
+                </div>
+            </div>
+            <div class="cases-footer">
+                <p>¿Quieres ser el próximo caso de éxito?</p>
+                <a href="https://wa.me/573196405681?text=Hola%2C%20vi%20el%20caso%20de%20Gente%20Creativa%20y%20quiero%20algo%20similar%20para%20mi%20empresa" target="_blank" rel="noopener" class="btn-outline">Quiero algo así para mi empresa →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final-cta">
+        <div class="cta-bg-orb"></div>
+        <div class="container">
+            <p class="section-eyebrow">// ¿Listo para empezar?</p>
+            <h2 class="final-cta-title">La primera llamada<br><span class="text-accent">es gratis.</span></h2>
+            <p class="final-cta-sub">30 minutos para entender tu operación y mostrarte exactamente qué podemos hacer. Sin presión, sin venta agresiva.</p>
+            <div class="final-cta-actions">
+                <a href="https://wa.me/573196405681?text=Hola%2C%20quiero%20la%20llamada%20gratuita%20con%20Three%20Bounds" target="_blank" rel="noopener" class="btn-primary btn-xl">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.557 4.117 1.529 5.845L.057 23.267a.5.5 0 0 0 .676.597l5.652-2.01A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.66-.524-5.174-1.435l-.369-.22-3.815 1.358 1.234-3.696-.238-.381A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                    Hablar por WhatsApp ahora
+                </a>
+                <a href="mailto:contacto@threebounds.com" class="btn-ghost">
+                    O escríbenos por email
+                </a>
+            </div>
+            <p class="cta-note">Respondemos en menos de 2 horas en horario hábil.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <img src="assets/LogoThreeBoundsDark.png" alt="ThreeBounds" class="footer-logo">
+                    <p>Construimos tecnología que trabaja por tu empresa.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <span class="footer-col-title">Servicios</span>
+                        <a href="#servicios">Software a la medida</a>
+                        <a href="#servicios">Agentes IA</a>
+                        <a href="#servicios">Sistemas de crecimiento</a>
+                    </div>
+                    <div class="footer-col">
+                        <span class="footer-col-title">Empresa</span>
+                        <a href="#casos">Casos reales</a>
+                        <a href="#proceso">Cómo trabajamos</a>
+                        <a href="https://wa.me/573196405681" target="_blank" rel="noopener">Contacto</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 Three Bounds. Todos los derechos reservados.</p>
+                <a href="https://wa.me/573196405681" target="_blank" rel="noopener" class="footer-wa">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.557 4.117 1.529 5.845L.057 23.267a.5.5 0 0 0 .676.597l5.652-2.01A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.66-.524-5.174-1.435l-.369-.22-3.815 1.358 1.234-3.696-.238-.381A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                    +57 319 640 5681
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp flotante -->
+    <a href="https://wa.me/573196405681?text=Hola%2C%20quiero%20saber%20c%C3%B3mo%20pueden%20ayudarme" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.557 4.117 1.529 5.845L.057 23.267a.5.5 0 0 0 .676.597l5.652-2.01A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.66-.524-5.174-1.435l-.369-.22-3.815 1.358 1.234-3.696-.238-.381A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    </a>
+
+    <script src="main.js"></script>
 </body>
 </html>

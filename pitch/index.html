@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Bounds — Pitch</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="progress" id="progress" aria-label="Progreso del pitch"></nav>
+
+<button class="notes-toggle" id="notesToggle" aria-label="Notas del presentador">P</button>
+<div class="presenter-notes" id="presenterNotes"></div>
+
+<div class="gridview" id="gridView" aria-hidden="true"></div>
+
+<main id="deck">
+
+  <section class="slide" id="hero" data-note="0:00 — Gancho: contrato de $7M con transportadora que operaba en Excel y papel.">
+    <div class="slide-inner">
+      <img src="assets/LogoThreeBoundsDark.png" alt="Three Bounds" class="hero-logo">
+      <h1 class="display huge">Three Bounds</h1>
+      <p class="body secondary">Automatización de operaciones con IA para pymes que hoy trabajan en Excel y papel</p>
+    </div>
+  </section>
+
+  <section class="slide" id="problema" data-note="0:25 — 70% de pymes LATAM con baja madurez digital; ~2.000 empresas de transporte formales en Colombia.">
+    <div class="slide-inner">
+      <p class="display cifra">70<span class="unit">%</span></p>
+      <p class="body secondary">de las pymes en Latinoamérica opera con baja madurez digital</p>
+      <hr class="hairline">
+      <p class="body support">~2.000 empresas formales de transporte de carga en Colombia — la mayoría, en Excel</p>
+    </div>
+  </section>
+
+  <section class="slide" id="prueba" data-note="0:55 — Caso real: plataforma para transportadora, 4 socios, uso diario, cierre en 1 mes.">
+    <div class="slide-inner">
+      <p class="display cifra">$7.000.000 <span class="unit">COP</span></p>
+      <p class="body secondary">Plataforma de automatización de flujo operativo, en uso diario por los 4 socios de una empresa de transporte de carga</p>
+      <hr class="hairline">
+      <p class="body support">Cierre de venta: 1 mes — Canal: referido de confianza</p>
+    </div>
+  </section>
+
+  <section class="slide" id="mercado" data-note="2:00 — SAM 1.300-1.600 empresas + sector adyacente de distribución/última milla.">
+    <div class="slide-inner">
+      <p class="display cifra">1.300<span class="unit">–</span>1.600</p>
+      <p class="body secondary">pymes familiares de transporte y logística en Colombia con este mismo perfil operativo</p>
+      <hr class="hairline">
+      <p class="body support">Mismo patrón replicable en distribución y mensajería de última milla</p>
+    </div>
+  </section>
+
+  <section class="slide" id="foco" data-note="2:45 — Autocrítica: antes sin foco (rango $30K-$7M), ahora enfocados.">
+    <div class="slide-inner">
+      <p class="display cifra muted">$30.000 <span class="arrow">↘</span> $7.000.000</p>
+      <p class="body secondary">Ese rango era el problema. Hoy construimos sobre lo que sí funcionó.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="equipo" data-note="3:30 — Presentación de los fundadores con un hecho concreto cada uno.">
+    <div class="slide-inner">
+      <div class="team-grid">
+        <div class="team-member">
+          <p class="display name">Julian Cristancho</p>
+          <p class="body role">Fundador — ventas y desarrollo</p>
+          <p class="body fact">Cerró el contrato de $7.000.000 COP</p>
+        </div>
+        <div class="team-member">
+          <p class="display name">Cristian Reinales</p>
+          <p class="body role">Desarrollo</p>
+          <p class="body fact">En negociación con una distribuidora de licores — segundo cliente</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" id="cierre" data-note="4:15 — Ya cobramos, ya entregamos, ya sabemos a quién vender. Pedimos respaldo para acelerar.">
+    <div class="slide-inner">
+      <img src="assets/LogoThreeBoundsDark.png" alt="Three Bounds" class="hero-logo small">
+      <h1 class="display huge">Three Bounds</h1>
+      <p class="body secondary">Un negocio que ya cobró, ya entregó, y ya sabe a quién vender los próximos 15 clientes</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="deck.js"></script>
+</body>
+</html>
