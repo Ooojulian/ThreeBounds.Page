@@ -814,6 +814,14 @@ body.no-scroll { overflow: hidden; }
     transform: translateY(0);
 }
 
+.case-client {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-1);
+    padding: 1.75rem 2rem 0;
+}
+
 .case-before-after {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
