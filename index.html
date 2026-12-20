@@ -1,26 +1,42 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-CO">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Three Bounds | Software para operaciones logísticas</title>
-  <meta name="description" content="Software para empresas que mueven mercancía: inventario por persona, sede y camión, ventas en campo sin señal, cierres que cuadran y análisis. En operación diaria en Colombia.">
+  <title>Software de inventario y ventas en ruta para distribuidoras | Three Bounds</title>
+  <meta name="description" content="Controla el inventario de tu bodega, de cada camión y de cada vendedor, vende en ruta aunque no haya señal y cierra el día sin cuadres a mano. Hecho en Colombia.">
+  <link rel="canonical" href="https://www.threebounds.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Three Bounds">
-  <meta property="og:title" content="Three Bounds | Software para operaciones que mueven mercancía">
-  <meta property="og:description" content="Inventario por persona, sede y camión, ventas en campo sin señal y cierres que cuadran. En operación diaria en distribuidoras de Colombia.">
+  <meta property="og:title" content="Three Bounds: inventario y ventas en ruta que cuadran">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:description" content="Sabes cuánto hay en bodega, en cada camión y en manos de cada vendedor. Lo usa a diario una distribuidora de alimentos en Colombia.">
+  <meta property="og:image:alt" content="Maqueta de una bodega con un montacargas, estanterías y un camión de reparto">
   <meta property="og:image" content="https://www.threebounds.com/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://www.threebounds.com/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#e6e8e4">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Three Bounds SAS",
+    "url": "https://www.threebounds.com/",
+    "logo": "https://www.threebounds.com/assets/logo-mark.png",
+    "email": "contacto@threebounds.com",
+    "telephone": "+57 319 640 5681",
+    "address": { "@type": "PostalAddress", "addressCountry": "CO" },
+    "description": "Software de inventario y ventas en ruta para distribuidoras."
+  }
+  </script>
   <link rel="icon" type="image/png" href="assets/favicon-mark.png">
   <link rel="apple-touch-icon" href="assets/logo-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=7">
   <script>
     // La intro del logo se muestra una vez por sesión y nunca con movimiento reducido
     try {
@@ -106,24 +122,26 @@
 
       <section class="chapter chapter--hero" id="inicio" data-step="0">
         <div class="panel panel--hero">
-          <h1>Cada caja que mueves cuenta una historia. Hoy nadie la está leyendo.</h1>
-          <p class="lead">Hacemos software para empresas que reciben, guardan, despachan y venden mercancía. Seguimos cada producto desde que entra a tu bodega hasta que se convierte en una venta, y te decimos qué pasó en el camino.</p>
+          <h1>Que tu inventario cuadre en la bodega, en el camión y en la calle.</h1>
+          <p class="lead">Hacemos software de inventario y ventas para distribuidoras. Registras lo que llega, lo que sale en cada camión y lo que vende cada vendedor, aunque no haya señal. Al final del día, los números dan.</p>
           <div class="actions">
             <a class="btn" href="#parada-1">Seguir la caja</a>
             <a class="btn btn--ghost" href="#segmentos">Ver soluciones</a>
           </div>
         </div>
-        <p class="scroll-hint">Baja para seguir la caja amarilla</p>
+        <p class="scroll-hint">Baja y sigue la caja amarilla</p>
       </section>
 
       <section class="chapter" id="parada-1" data-step="1">
         <div class="panel">
           <p class="stop"><span>Parada 1 de 5</span> Recepción</p>
-          <h2>La mercancía llega. Alguien la anota en un cuaderno.</h2>
-          <p>El proveedor dice que mandó 40 cajas. En bodega cuentan 38, o no cuentan. Desde ese momento tu inventario ya es una estimación.</p>
+          <h2>La mercancía llega y alguien la anota en un cuaderno.</h2>
+          <p class="when">Hoy</p>
+          <p>El proveedor dice que mandó 40 cajas. En bodega cuentan 38, o no las cuentan. Desde ese día, tu inventario es un cálculo.</p>
           <div class="fix">
-            <h3>Módulo de recepción</h3>
-            <p>Escaneas el código de barras o QR y la entrada queda registrada en un solo paso, con proveedor, lote y fecha de vencimiento.</p>
+            <p class="when when--after">Con Three Bounds</p>
+            <h3>Recepción con escáner</h3>
+            <p>Escaneas cada caja al recibirla y queda registrado el proveedor, el lote y la fecha de vencimiento. Si llegaron 38, el sistema dice 38.</p>
           </div>
         </div>
       </section>
@@ -132,22 +150,26 @@
         <div class="panel">
           <p class="stop"><span>Parada 2 de 5</span> Bodega</p>
           <h2>El Excel dice que hay. La estantería dice que no.</h2>
-          <p>El stock se descuadra con cada movimiento que no queda registrado. Te enteras de que algo se venció cuando ya hay que botarlo.</p>
+          <p class="when">Hoy</p>
+          <p>Cada salida que nadie anota descuadra el stock. Y lo vencido aparece cuando ya toca botarlo.</p>
           <div class="fix">
-            <h3>Inventario en tiempo real</h3>
-            <p>Cada entrada y salida queda en un libro de movimientos que nadie puede borrar. Sabes cuánto hay en bodega, en cada camión y en manos de cada vendedor, con la fecha de vencimiento a la vista.</p>
+            <p class="when when--after">Con Three Bounds</p>
+            <h3>Inventario por movimientos</h3>
+            <p>Cada entrada y cada salida queda anotada y nadie la puede borrar. Ves cuánto hay en bodega, en cada camión y en cada vendedor, y qué se vence primero.</p>
           </div>
         </div>
       </section>
 
       <section class="chapter" id="parada-3" data-step="3">
         <div class="panel">
-          <p class="stop"><span>Parada 3 de 5</span> Despacho y ruta</p>
-          <h2>El camión sale cargado. Nadie sabe bien con qué.</h2>
-          <p>Lo que se cargó, lo que se entregó y lo que volvió quedan en papeles distintos. Cuando algo falta, nadie sabe en qué punto se perdió.</p>
+          <p class="stop"><span>Parada 3 de 5</span> Despacho</p>
+          <h2>El camión sale lleno y nadie sabe bien con qué.</h2>
+          <p class="when">Hoy</p>
+          <p>Lo que se cargó, lo que se entregó y lo que volvió queda en papeles distintos. Si falta algo, nadie sabe dónde se perdió.</p>
           <div class="fix">
+            <p class="when when--after">Con Three Bounds</p>
             <h3>Cargues y despacho</h3>
-            <p>El cargue se planea y bodega lo confirma antes de salir. El conductor registra entregas y recogidas, y cada unidad pasa al inventario de quien la recibe.</p>
+            <p>Bodega confirma el cargue antes de que salga el camión y el conductor registra cada entrega y cada devolución. Si falta algo, sabes en qué paso se perdió.</p>
           </div>
         </div>
       </section>
@@ -156,22 +178,26 @@
         <div class="panel">
           <p class="stop"><span>Parada 4 de 5</span> Punto de venta</p>
           <h2>Se vendieron 30. Se reportaron 22.</h2>
-          <p>Cuando los saldos se llevan a mano, cualquier diferencia se puede explicar. Y el cierre del día toma horas de cuadre.</p>
+          <p class="when">Hoy</p>
+          <p>Con los saldos a mano, cualquier diferencia tiene una explicación. Y cerrar el día toma horas de cuadre.</p>
           <div class="fix">
-            <h3>Ventas en campo</h3>
-            <p>Cada vendedor ve solo su stock, factura al precio real y el sistema descuenta el producto de inmediato. La liquidación del día se hace con un botón.</p>
+            <p class="when when--after">Con Three Bounds</p>
+            <h3>Ventas en ruta</h3>
+            <p>Cada vendedor ve solo su stock y cada venta se descuenta en el momento, haya señal o no. Si vendió 30, el sistema dice 30, y la liquidación del turno sale con un botón.</p>
           </div>
         </div>
       </section>
 
       <section class="chapter" id="parada-5" data-step="5">
         <div class="panel">
-          <p class="stop"><span>Parada 5 de 5</span> Lo que aprendes</p>
-          <h2>Con el recorrido completo, el siguiente pedido deja de ser una apuesta.</h2>
-          <p>Todo lo que pasó en las cuatro paradas anteriores se vuelve historia útil: qué se vende, dónde, en qué temporada y con qué margen.</p>
+          <p class="stop"><span>Parada 5 de 5</span> Análisis</p>
+          <h2>El próximo pedido deja de hacerse a ojo.</h2>
+          <p class="when">Hoy</p>
+          <p>Pides lo mismo del mes pasado o lo que el vendedor recuerda que se movió. Lo que se agotó o sobró se nota tarde.</p>
           <div class="fix">
+            <p class="when when--after">Con Three Bounds</p>
             <h3>Tablero y análisis</h3>
-            <p>Ventas en vivo por punto, ranking de vendedores, productos en riesgo de agotarse, horarios de venta y rentabilidad. La reunión del mes sale lista en Excel o PDF.</p>
+            <p>Ves qué se vende, dónde, a qué hora y con qué margen, qué vendedor rinde más y qué está por agotarse. El informe del mes se descarga en Excel o PDF.</p>
           </div>
         </div>
       </section>
@@ -183,19 +209,19 @@
       <div class="tape" aria-hidden="true"></div>
       <div class="wrap">
         <header class="block__head">
-          <h2>Una sola base, adaptada a cómo se mueve tu mercancía</h2>
-          <p>Los módulos del recorrido son los mismos. Lo que cambia es el orden, las reglas y quién los usa. Empezamos por un segmento y lo hicimos funcionar de verdad antes de pasar al siguiente.</p>
+          <h2>El mismo sistema, ajustado a tu tipo de negocio</h2>
+          <p>Los módulos que acabas de ver sirven para varios negocios. Lo que cambia son las reglas y quién usa cada parte. Empezamos con distribuidoras de alimentos, y hoy está en uso diario.</p>
         </header>
 
         <div class="segment segment--live">
           <div class="segment__status"><span class="dot"></span> En operación</div>
           <div class="segment__body">
             <h3>Distribuidoras de alimentos</h3>
-            <p>Bodega central, camiones y vendedores en puntos de venta y eventos, con productos que se vencen. Lo usa a diario <strong>Tu Lonchera</strong>, distribuidora en Colombia.</p>
-            <a class="btn btn--small segment__cta" href="distribuidoras.html">Recorrer el software</a>
+            <p>Para quien tiene bodega, camiones y vendedores en tiendas o eventos, con productos que se vencen. Lo usa a diario <strong>Tu Lonchera</strong>, distribuidora en Colombia.</p>
+            <a class="btn btn--small segment__cta" href="distribuidoras.html">Ver cómo funciona</a>
           </div>
           <ul class="segment__modules" aria-label="Módulos">
-            <li>Inventario por persona y sede</li><li>Recepción con escáner</li><li>Ventas en campo</li><li>Cierres de turno</li><li>Funciona sin señal</li>
+            <li>Inventario por persona y sede</li><li>Recepción con escáner</li><li>Ventas en ruta</li><li>Cierres de turno</li><li>Funciona sin señal</li>
           </ul>
         </div>
 
@@ -203,7 +229,7 @@
           <div class="segment__status"><span class="dot dot--case"></span> Caso entregado</div>
           <div class="segment__body">
             <h3>Transporte de carga</h3>
-            <p>Del papel al flujo digital completo: remisión, manifiesto y factura conectados, con visibilidad para todos los socios.</p>
+            <p>Remisión, manifiesto y factura en un mismo flujo, sin papel. Los socios ven la misma información.</p>
           </div>
           <ul class="segment__modules" aria-label="Módulos">
             <li>Documentos de despacho</li><li>Rutas</li><li>Facturación</li>
@@ -214,7 +240,7 @@
           <div class="segment__status"><span class="dot dot--open"></span> A la medida</div>
           <div class="segment__body">
             <h3>Constructoras y ERP a la medida</h3>
-            <p>Materiales en bodega y en cada obra, compras, consumos por frente de trabajo y quién recibió qué. Si tu operación no cabe en un software genérico, construimos el sistema alrededor de tus procesos, sobre la misma base de inventario por movimientos y roles.</p>
+            <p>Materiales en bodega y en cada obra, compras, lo que consume cada frente de trabajo y quién recibió qué. Si tu operación no cabe en un software de caja, lo armamos con tus procesos, sobre la misma base.</p>
           </div>
           <ul class="segment__modules" aria-label="Módulos">
             <li>Inventario por obra</li><li>Compras</li><li>Consumos</li><li>ERP a la medida</li>
@@ -240,15 +266,15 @@
               <ul>
                 <li>Toda la operación en Excel y remisiones en papel</li>
                 <li>Cuatro socios sin una vista común del negocio</li>
-                <li>Errores y reprocesos por digitación manual</li>
+                <li>Errores por digitar lo mismo varias veces</li>
               </ul>
             </div>
             <div>
               <h4>Después</h4>
               <ul>
-                <li>Plataforma con el flujo remisión, manifiesto y factura</li>
+                <li>Remisión, manifiesto y factura en una sola plataforma</li>
                 <li>Los cuatro socios la usan a diario</li>
-                <li>El 100% del flujo documental en digital</li>
+                <li>Ningún documento en papel</li>
               </ul>
             </div>
           </div>
@@ -269,9 +295,9 @@
             <div>
               <h4>Después</h4>
               <ul>
-                <li>Plataforma interna con el 100% de la documentación digital</li>
-                <li>Flujos estandarizados con estado visible en tiempo real</li>
-                <li>Información centralizada, disponible para todo el equipo</li>
+                <li>Toda la documentación en una plataforma interna</li>
+                <li>Un solo proceso para todos, y se ve en qué va cada trámite</li>
+                <li>Lo que antes se buscaba por horas está en un solo lugar</li>
               </ul>
             </div>
           </div>
@@ -288,20 +314,20 @@
       <div class="wrap">
         <header class="block__head">
           <h2>Cómo trabajamos</h2>
-          <p>Antes de escribir una línea de código, recorremos tu operación como recorrimos esta página.</p>
+          <p>Antes de programar, recorremos tu operación como acabas de recorrer esta página.</p>
         </header>
         <ol class="steps">
           <li>
             <h3>Recorremos tu operación</h3>
-            <p>Una llamada de 30 minutos, o una visita a tu bodega, para ver dónde se pierde la información. No tiene costo.</p>
+            <p>Una llamada de 30 minutos o una visita a tu bodega para ver dónde se pierde la información. No cobramos por esto.</p>
           </li>
           <li>
             <h3>Te mostramos qué construir</h3>
-            <p>En 48 horas recibes un documento con los módulos, el tiempo y la inversión. Sin letra pequeña.</p>
+            <p>En 48 horas te enviamos qué módulos necesitas, cuánto tiempo toma y cuánto cuesta.</p>
           </li>
           <li>
             <h3>Lo ponemos a funcionar</h3>
-            <p>Entregas cada semana, capacitación para tu equipo en campo y soporte cuando el sistema ya está en uso.</p>
+            <p>Te mostramos avances cada semana, capacitamos a tu equipo en bodega y en ruta, y seguimos dando soporte cuando ya está en uso.</p>
           </li>
         </ol>
       </div>
@@ -326,13 +352,13 @@
         <img src="assets/logo-mark-light-64.png" alt="" width="32" height="32">
         <span>Three Bounds SAS</span>
       </div>
-      <p>Software para operaciones que mueven mercancía. Colombia.</p>
+      <p>Software de inventario y ventas para distribuidoras. Colombia.</p>
       <p>© 2026 Three Bounds. +57 319 640 5681</p>
     </div>
   </footer>
 
   <script src="intro.js?v=3"></script>
   <script src="ui.js?v=3"></script>
-  <script type="module" src="main.js?v=11"></script>
+  <script type="module" src="main.js?v=13"></script>
 </body>
 </html>

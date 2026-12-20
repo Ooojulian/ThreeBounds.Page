@@ -473,3 +473,12 @@ body.menu-open .nav { background: var(--papel); }
 .actions .btn { max-width: 100%; text-align: center; overflow-wrap: anywhere; }
 @media (max-width: 380px) { .actions .btn { padding: 0 14px; } }
 .stage { will-change: opacity, transform; }
+
+/* Antes y después en cada parada */
+.when {
+  display: inline-block; margin-bottom: 8px; padding: 2px 9px; border-radius: 3px;
+  font-size: .82rem; font-weight: 700; font-variation-settings: "wdth" var(--estrecho);
+  color: #7a2f22; background: #f3dcd5;
+}
+.when--after { color: #1f5a3d; background: #d7eadf; margin-bottom: 6px; }
+.fix h3::before { display: none; }

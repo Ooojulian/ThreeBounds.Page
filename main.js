@@ -36,10 +36,10 @@ function init() {
 
   // Resolución por presupuesto de píxeles: ~2,2 millones como máximo, y baja sola si el equipo no da
   let quality = 1;
-  const PIXEL_BUDGET = 2.2e6;
+  const PIXEL_BUDGET = 3.2e6;
   const pixelRatio = () => {
     const area = window.innerWidth * window.innerHeight;
-    return Math.max(0.6, Math.min(window.devicePixelRatio, 1.5, Math.sqrt(PIXEL_BUDGET / area)) * quality);
+    return Math.max(0.75, Math.min(window.devicePixelRatio, 1.5, Math.sqrt(PIXEL_BUDGET / area)) * quality);
   };
   renderer.setPixelRatio(pixelRatio());
   renderer.shadowMap.enabled = true;
@@ -701,11 +701,11 @@ function init() {
   document.getElementById('stage').appendChild(tagLayer);
   const lastBar = bars[bars.length - 1];
   const TAGS = [
-    { a: 0.55, b: 1.45, title: 'Entrada registrada', lines: ['+24 unidades', 'Vence 14 mar 2027'], at: () => hero.position },
+    { a: 0.55, b: 1.45, title: 'Entrada registrada', lines: ['38 cajas, proveedor y lote', 'Vence el 14 mar 2027'], at: () => hero.position },
     { a: 1.6, b: 2.45, title: 'Ubicada en bodega', lines: ['Estantería C, nivel 2', 'Saldo bodega: 1.240'], at: () => hero.position },
     { a: 2.5, b: 3.5, title: 'Cargue confirmado', lines: ['Camión 1', 'Pasa al inventario del camión'], at: () => hero.position },
     { a: 3.62, b: 4.45, title: 'Venta registrada', lines: ['−1 unidad', 'Saldo del vendedor: 45'], at: () => hero.position },
-    { a: 4.55, b: 9, title: 'Pronóstico de demanda', lines: ['Próximas 3 semanas', 'a partir del historial'], at: () => tagPos.set(lastBar.position.x, lastBar.scale.y, lastBar.position.z), dy: 0.4 },
+    { a: 4.55, b: 9, title: 'Pronóstico de demanda', lines: ['Próximas 3 semanas,', 'según lo vendido'], at: () => tagPos.set(lastBar.position.x, lastBar.scale.y, lastBar.position.z), dy: 0.4 },
   ];
   const tagPos = new THREE.Vector3();
   TAGS.forEach((g) => {
@@ -821,12 +821,15 @@ function init() {
     // Ajuste automático: si durante el movimiento los cuadros pasan de ~22 ms, baja la resolución del 3D
     const now = performance.now();
     if (moving && lastStamp) {
-      slowAvg = slowAvg * 0.9 + (now - lastStamp) * 0.1;
-      if (++sampled > 40 && slowAvg > 22 && quality > 0.55) {
-        quality = Math.max(0.55, quality - 0.15);
+      const dt = now - lastStamp;
+      if (dt < 100) slowAvg = slowAvg * 0.95 + dt * 0.05; // ignora pausas largas (cambio de pestaña)
+      sampled++;
+      const target = slowAvg > 26 ? -0.1 : slowAvg < 15 ? 0.1 : 0;
+      if (sampled > 90 && target && (quality + target) >= 0.8 && (quality + target) <= 1) {
+        quality += target;
         renderer.setPixelRatio(pixelRatio());
         renderer.setSize(window.innerWidth, window.innerHeight, false);
-        sampled = 0; slowAvg = 16;
+        sampled = 0;
       }
     }
     lastStamp = now;
