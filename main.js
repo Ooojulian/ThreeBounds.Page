@@ -34,9 +34,16 @@ function init() {
     vidrio: 0x24323a, llanta: 0x1e2629, piel: 0xc89a78,
   };
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, isSmall ? 1.5 : 2));
+  // Resolución por presupuesto de píxeles: ~2,2 millones como máximo, y baja sola si el equipo no da
+  let quality = 1;
+  const PIXEL_BUDGET = 2.2e6;
+  const pixelRatio = () => {
+    const area = window.innerWidth * window.innerHeight;
+    return Math.max(0.6, Math.min(window.devicePixelRatio, 1.5, Math.sqrt(PIXEL_BUDGET / area)) * quality);
+  };
+  renderer.setPixelRatio(pixelRatio());
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
@@ -47,11 +54,12 @@ function init() {
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 300);
 
+
   scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa197, 0.55));
   const sun = new THREE.DirectionalLight(0xfff4e2, 1.7);
   sun.position.set(14, 26, 12);
   sun.castShadow = true;
-  const sm = isSmall ? 1024 : 2048;
+  const sm = 1536;
   sun.shadow.mapSize.set(sm, sm);
   Object.assign(sun.shadow.camera, { left: -30, right: 30, top: 20, bottom: -20, near: 1, far: 80 });
   sun.shadow.bias = -0.0004;
@@ -510,6 +518,74 @@ function init() {
     o.castShadow = ![ground, floor, road, routeMesh].includes(o);
   });
 
+  /* ---------------- Fusionar lo que se mueve junto: menos llamadas de dibujo por cuadro ---------------- */
+  // Las piezas que comparten apariencia y se mueven juntas se funden en una sola malla,
+  // en el espacio de su grupo. Lo que se anima por su cuenta queda aparte.
+  const lookOf = (M) => [M.type, M.color && M.color.getHex(), M.roughness, M.metalness, M.map && M.map.uuid,
+    M.emissive && M.emissive.getHex(), M.emissiveIntensity, M.transparent, M.opacity, M.side, M.flatShading, M.envMapIntensity].join(',');
+  const fuse = (root, keep) => {
+    root.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
+    const rel = new THREE.Matrix4();
+    const buckets = new Map();
+    const victims = [];
+    const put = (geo, material, cast) => {
+      const sig = [lookOf(material), cast, !!geo.index, Object.keys(geo.attributes).sort().join(',')].join('|');
+      if (!buckets.has(sig)) buckets.set(sig, { material, cast, geos: [] });
+      buckets.get(sig).geos.push(geo);
+    };
+    const walk = (o) => {
+      for (const c of [...o.children]) {
+        if (keep.has(c)) continue;
+        if (c.isMesh && !c.isInstancedMesh && c.visible) {
+          rel.multiplyMatrices(inv, c.matrixWorld);
+          const g = c.geometry.clone().applyMatrix4(rel);
+          if (Array.isArray(c.material)) {
+            // Cada cara con su material pasa a su propio grupo de apariencia
+            const idx = g.index;
+            g.groups.forEach((gr) => {
+              let sub;
+              if (idx) {
+                sub = g.clone();
+                sub.setIndex(Array.from(idx.array.slice(gr.start, gr.start + gr.count)));
+              } else {
+                sub = new THREE.BufferGeometry();
+                for (const [k, at] of Object.entries(g.attributes))
+                  sub.setAttribute(k, new THREE.BufferAttribute(at.array.slice(gr.start * at.itemSize, (gr.start + gr.count) * at.itemSize), at.itemSize, at.normalized));
+              }
+              sub.clearGroups();
+              put(sub, c.material[gr.materialIndex], c.castShadow);
+            });
+          } else {
+            g.clearGroups();
+            put(g, c.material, c.castShadow);
+          }
+          victims.push(c);
+        }
+        walk(c);
+      }
+    };
+    walk(root);
+    const made = [];
+    for (const b of buckets.values()) {
+      const merged = b.geos.length === 1 ? b.geos[0] : mergeGeometries(b.geos);
+      if (!merged) return 0; // si algo no se puede fundir, se deja todo como estaba
+      const m = new THREE.Mesh(merged, b.material);
+      m.castShadow = b.cast; m.receiveShadow = true;
+      made.push(m);
+    }
+    victims.forEach((c) => c.parent.remove(c));
+    made.forEach((m) => root.add(m));
+    return made.length;
+  };
+  const animated = new Set([...wheels, ...forkWheels, carriage]);
+  fuse(scene, new Set([truck, fork, load, hero, marker, routeMesh, pulse, rollers, ...bars]));
+  fuse(truck, animated);
+  fuse(fork, animated);
+  fuse(carriage, new Set());
+  wheels.concat(forkWheels).forEach((w) => fuse(w, new Set()));
+  fuse(load, new Set([hero, marker]));
+
   /* ---------------- Encuadres de cámara por parada ---------------- */
   const shots = [
     [[17, 24, 33], [1.5, 0, 0]],
@@ -519,6 +595,14 @@ function init() {
     [[29.5, 3.6, 9.5], [18.4, 1.3, -2.4]],
     [[3.5, 58, 48], [2.5, 0, 1.5]],
   ].map(([p, q]) => [new THREE.Vector3(...p), new THREE.Vector3(...q)]);
+
+  // Encuadres para pantallas verticales.
+  // Portada: mirando la operación a lo largo (bodega al fondo, camión y tienda al frente).
+  // Parada 5: de frente a las barras de x = 5 a 17, en z = 8.4.
+  const PORTRAIT = {
+    0: [new THREE.Vector3(44, 58, 24), new THREE.Vector3(-3, 0, 0.5)],
+    5: [new THREE.Vector3(11, 26, 58), new THREE.Vector3(11, 1.2, 6.6)],
+  };
 
   /* ---------------- Scroll -> t (0 a 5) ---------------- */
   const chapters = [...document.querySelectorAll('.chapter')];
@@ -557,7 +641,18 @@ function init() {
       tmpTgt.lerp(p.heroPos, w);
     }
     // En vertical el campo horizontal es estrecho: la cámara se aleja para que la escena se entienda
-    if (camera.aspect < 1) tmpPos.sub(tmpTgt).multiplyScalar(Math.min(1.9, Math.pow(1 / camera.aspect, 0.6))).add(tmpTgt);
+    if (camera.aspect < 1) {
+      // En vertical el campo horizontal es estrecho: la cámara se aleja para que la escena se entienda.
+      // La portada y la parada 5 tienen encuadre propio: se ven completas sin alejarse tanto.
+      const far = Math.min(1.9, Math.pow(1 / camera.aspect, 0.6));
+      const ov = i === 0 ? [PORTRAIT[0], 1 - f] : i === 4 ? [PORTRAIT[5], f] : null;
+      const k = ov ? ov[1] : 0;
+      tmpPos.sub(tmpTgt).multiplyScalar(far + (1 - far) * k).add(tmpTgt);
+      if (k > 0) {
+        tmpPos.lerp(ov[0][0], k);
+        tmpTgt.lerp(ov[0][1], k);
+      }
+    }
     tmpPos.x += pointer.sx * 0.8;
     tmpPos.y += pointer.sy * 0.5;
     camera.position.copy(tmpPos);
@@ -630,9 +725,15 @@ function init() {
       proj.project(camera);
       const x = (proj.x * 0.5 + 0.5) * w;
       const y = (-proj.y * 0.5 + 0.5) * h;
+      if (!g.on) g.w = g.el.offsetWidth;
       g.on = true;
+      const half = g.w / 2 + 10;
+      const right = w > 900 ? 130 : 0; // en escritorio, no tapar el índice de paradas
+      const cx = Math.max(half, Math.min(w - half - right, x));
+      const cy = Math.max(g.el.offsetHeight + 140, y);
       g.el.style.opacity = fade;
-      g.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
+      g.el.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px) translate(-50%, -100%)`;
+      g.el.style.setProperty('--arrow', `${Math.max(-g.w / 2 + 18, Math.min(g.w / 2 - 18, x - cx)).toFixed(1)}px`);
     });
   };
 
@@ -644,12 +745,13 @@ function init() {
     else {
       // En móvil la tarjeta va abajo en cada parada y sale por arriba entre paradas
       const between = t >= 1 ? Math.sin(Math.PI * clamp01(t - Math.floor(t))) : 0;
-      camera.setViewOffset(w, h, 0, h * (0.22 + 0.06 * heroK - 0.3 * between), w, h);
+      camera.setViewOffset(w, h, 0, h * (0.22 - 0.04 * heroK - 0.3 * between - 0.1 * ease(clamp01(t - 4))), w, h);
     }
     camera.updateProjectionMatrix();
   };
   const resize = () => {
     const w = window.innerWidth, h = window.innerHeight;
+    renderer.setPixelRatio(pixelRatio());
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     frame(tNow);
@@ -674,17 +776,66 @@ function init() {
     if (visible && !was) requestAnimationFrame(loop);
   }).observe(document.querySelector('.story'));
 
+  /* ---------------- Precalentar durante la pantalla de carga ----------------
+     Compila los materiales y dibuja cada parada una vez, para que ningún shader,
+     textura ni sombra se prepare por primera vez en medio del scroll. */
+  renderer.compile(scene, camera);
+  for (let k = 0; k <= 5; k += 0.5) {
+    apply(k, 0);
+    frame(k);
+    renderer.render(scene, camera);
+  }
+  window.tbSceneReady = true;
+  window.dispatchEvent(new Event('tb-scene-ready'));
+
+  /* ---------------- Salida del recorrido ----------------
+     Cuando llegan las soluciones, la maqueta sube y se desvanece con el scroll
+     en lugar de quedarse quieta detrás y ser tapada de golpe. */
+  const stage = document.getElementById('stage');
+  const nextSection = document.getElementById('segmentos');
+  let exitK = -1;
+  const updateExit = () => {
+    const top = nextSection.getBoundingClientRect().top;
+    const h = window.innerHeight;
+    const k = clamp01((h - top) / h);
+    if (Math.abs(k - exitK) < 0.002) return;
+    exitK = k;
+    stage.style.opacity = (1 - 0.85 * k).toFixed(3);
+    stage.style.transform = k > 0 ? `translate3d(0, ${(-k * h * 0.35).toFixed(1)}px, 0)` : '';
+  };
+
   tNow = targetT();
+  let idleFrames = 0, lastStamp = 0, slowAvg = 16, sampled = 0;
   function loop() {
     if (!visible) return;
     const goal = targetT();
+    const prevT = tNow, prevX = pointer.sx, prevY = pointer.sy;
     tNow = reduceMotion ? goal : tNow + (goal - tNow) * 0.085;
+    if (Math.abs(goal - tNow) < 0.0005) tNow = goal;
     pointer.sx += (pointer.x - pointer.sx) * 0.05;
     pointer.sy += (pointer.y - pointer.sy) * 0.05;
-    apply(tNow, clock.getElapsedTime());
-    frame(tNow);
-    renderer.render(scene, camera);
-    updateTags(tNow);
+    updateExit();
+    // En reposo solo se mueven el marcador y el pulso: basta con la mitad de cuadros
+    const moving = tNow !== prevT || Math.abs(pointer.sx - prevX) + Math.abs(pointer.sy - prevY) > 0.0005;
+    idleFrames = moving ? 0 : idleFrames + 1;
+    // Ajuste automático: si durante el movimiento los cuadros pasan de ~22 ms, baja la resolución del 3D
+    const now = performance.now();
+    if (moving && lastStamp) {
+      slowAvg = slowAvg * 0.9 + (now - lastStamp) * 0.1;
+      if (++sampled > 40 && slowAvg > 22 && quality > 0.55) {
+        quality = Math.max(0.55, quality - 0.15);
+        renderer.setPixelRatio(pixelRatio());
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+        sampled = 0; slowAvg = 16;
+      }
+    }
+    lastStamp = now;
+    if (moving || idleFrames % 2 === 0) {
+      apply(tNow, clock.getElapsedTime());
+      frame(tNow);
+      renderer.render(scene, camera);
+      updateTags(tNow);
+    }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);

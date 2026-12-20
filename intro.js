@@ -1,5 +1,6 @@
 // Intro de marca: el logo con el nombre aparece al centro y viaja a su lugar en la barra.
-// Dura ~1.3 s, no espera a la escena 3D y solo se muestra una vez por sesión.
+// Mientras se ve el logo, la escena 3D se prepara (main.js avisa con 'tb-scene-ready').
+// Espera como máximo ~2.6 s y solo se muestra una vez por sesión.
 (function () {
   var root = document.documentElement;
   if (!root.classList.contains('intro')) {
@@ -47,6 +48,15 @@
   // Espera breve a la fuente para que el nombre no cambie de ancho en pleno viaje
   var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   var timeout = new Promise(function (r) { setTimeout(r, 350); });
-  Promise.race([fontsReady, timeout]).then(function () { setTimeout(fly, 450); });
-  setTimeout(finish, 3000); // red de seguridad
+  var minShow = new Promise(function (r) { setTimeout(r, 650); });
+  var noWebgl = function () { return root.classList.contains('no-webgl'); };
+  var sceneReady = new Promise(function (r) {
+    if (window.tbSceneReady || noWebgl()) return r();
+    window.addEventListener('tb-scene-ready', r, { once: true });
+    setTimeout(r, 2600); // conexión lenta o equipo modesto: no se retiene más al visitante
+  });
+  Promise.all([Promise.race([fontsReady, timeout]), minShow, sceneReady]).then(function () {
+    requestAnimationFrame(fly);
+  });
+  setTimeout(finish, 4500); // red de seguridad
 })();

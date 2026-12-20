@@ -41,9 +41,10 @@
   }, { rootMargin: '-50% 0px -50% 0px' });
   chapters.forEach(function (c) { io.observe(c); });
 
+  // El índice se oculta apenas asoman las soluciones (o antes de empezar el recorrido)
+  inStory = true;
   new IntersectionObserver(function (entries) {
-    // El índice se oculta cuando las soluciones ocupan la pantalla
-    inStory = entries[0].isIntersecting && entries[0].intersectionRect.height > window.innerHeight * 0.5;
+    inStory = !entries[0].isIntersecting && entries[0].boundingClientRect.top > 0;
     render();
-  }, { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] }).observe(story);
+  }, { rootMargin: '0px 0px -12% 0px' }).observe(document.getElementById('segmentos'));
 })();
