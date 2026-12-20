@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Software para distribuidoras de alimentos | Three Bounds</title>
+  <meta name="description" content="Inventario por persona, sede y camión, recepción con escáner, ventas en campo sin señal y cierres de turno que cuadran solos. En operación diaria en Colombia.">
+  <link rel="icon" type="image/png" href="assets/favicon-mark.png">
+  <link rel="apple-touch-icon" href="assets/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="producto.css?v=3">
+</head>
+<body class="product">
+
+  <a class="skip" href="#dia">Saltar al recorrido</a>
+
+  <header class="nav is-solid" id="nav">
+    <a href="index.html" class="nav__brand" aria-label="Three Bounds, inicio">
+      <img src="assets/logo-mark-96.png" alt="" width="44" height="44">
+      <span>Three Bounds</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="#roles">Roles</a></li>
+        <li><a href="#modulos">Módulos</a></li>
+        <li><a href="#dia">Un día de operación</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <a class="btn btn--small" href="https://wa.me/573196405681?text=Hola%2C%20quiero%20ver%20el%20software%20para%20distribuidoras%20funcionando" target="_blank" rel="noopener">Pedir<span class="hide-sm">&nbsp;una</span> demo</a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="#roles">Roles</a></li>
+      <li><a href="#modulos">Módulos</a></li>
+      <li><a href="#dia">Un día de operación</a></li>
+      <li><a href="#base">Lo que hay debajo</a></li>
+    </ul>
+    <div class="menu__cta">
+      <a class="btn" href="https://wa.me/573196405681?text=Hola%2C%20quiero%20ver%20el%20software%20para%20distribuidoras%20funcionando" target="_blank" rel="noopener">Pedir una demo</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- Portada -->
+    <section class="p-hero">
+      <div class="wrap p-hero__inner">
+        <div class="p-hero__text">
+          <p class="crumb"><a href="index.html#segmentos">Soluciones</a> / Distribuidoras de alimentos</p>
+          <h1>Un inventario para cada persona, cada sede y cada camión.</h1>
+          <p class="lead">Software para distribuidoras que venden en ruta, en puntos de venta o en eventos. Cada unidad tiene un responsable en todo momento, cada rol ve solo lo suyo y todo funciona aunque no haya señal.</p>
+          <div class="actions">
+            <a class="btn" href="#dia">Recorrer un día de operación</a>
+            <a class="btn btn--ghost" href="https://wa.me/573196405681?text=Hola%2C%20quiero%20ver%20el%20software%20para%20distribuidoras%20funcionando" target="_blank" rel="noopener">Pedir una demo</a>
+          </div>
+          <p class="proof"><span class="dot"></span> En operación diaria en Tu Lonchera, distribuidora en Colombia.</p>
+        </div>
+
+        <!-- Mapa del inventario: dónde vive cada unidad -->
+        <figure class="where" aria-label="Ejemplo: el mismo producto repartido entre bodega, camión y vendedores">
+          <figcaption>Un producto, cinco lugares</figcaption>
+          <div class="where__node where__node--main">
+            <span class="where__label">Bodega principal</span>
+            <span class="where__qty">1.240</span>
+          </div>
+          <div class="where__row">
+            <div class="where__node"><span class="where__label">Camión 1</span><span class="where__qty">320</span></div>
+            <div class="where__node"><span class="where__label">Camión 2</span><span class="where__qty">180</span></div>
+          </div>
+          <div class="where__row">
+            <div class="where__node where__node--person"><span class="where__label">Vendedor A</span><span class="where__qty">46</span></div>
+            <div class="where__node where__node--person"><span class="where__label">Vendedor B</span><span class="where__qty">38</span></div>
+          </div>
+          <p class="where__note">Cada saldo se calcula a partir de movimientos que nadie puede editar ni borrar.</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Roles: el core visto por quien lo usa -->
+    <section class="block roles" id="roles">
+      <div class="wrap roles__grid">
+        <div>
+          <header class="block__head">
+            <h2>Una app, cuatro roles</h2>
+            <p>Cada persona entra con su cuenta y ve solo lo que le toca. Una misma persona puede tener varios roles y cambiar entre ellos sin cerrar sesión.</p>
+          </header>
+          <div class="tabs" role="tablist" aria-label="Roles">
+            <button role="tab" id="tab-admin" aria-controls="panel-admin" aria-selected="true">Administración</button>
+            <button role="tab" id="tab-bodega" aria-controls="panel-bodega" aria-selected="false" tabindex="-1">Bodega</button>
+            <button role="tab" id="tab-conductor" aria-controls="panel-conductor" aria-selected="false" tabindex="-1">Conductor</button>
+            <button role="tab" id="tab-vendedor" aria-controls="panel-vendedor" aria-selected="false" tabindex="-1">Vendedor</button>
+          </div>
+          <div class="role-panel" role="tabpanel" id="panel-admin" aria-labelledby="tab-admin">
+            <p class="role-panel__lead">Ve el inventario de todos: por persona, por sede y por camión. También desde el computador.</p>
+            <ul class="step__list">
+              <li>Catálogo, cargues, metas por punto y comisiones</li>
+              <li>Aprueba las diferencias de los cierres</li>
+              <li>Tablero en vivo, análisis y rentabilidad</li>
+            </ul>
+          </div>
+          <div class="role-panel" role="tabpanel" id="panel-bodega" aria-labelledby="tab-bodega" hidden>
+            <p class="role-panel__lead">Recibe la mercancía escaneando y alista lo que sale en cada camión.</p>
+            <ul class="step__list">
+              <li>Entradas con fecha de vencimiento o “no vence”</li>
+              <li>Confirma o corrige cada línea del cargue</li>
+              <li>Devoluciones, bajas y ventas sin vendedor</li>
+            </ul>
+          </div>
+          <div class="role-panel" role="tabpanel" id="panel-conductor" aria-labelledby="tab-conductor" hidden>
+            <p class="role-panel__lead">Sabe qué lleva el camión y registra cada entrega y recogida.</p>
+            <ul class="step__list">
+              <li>Entregas y recogidas por punto o evento</li>
+              <li>Lo que entrega pasa al inventario de quien lo recibe</li>
+              <li>Funciona en ruta, sin señal</li>
+            </ul>
+          </div>
+          <div class="role-panel" role="tabpanel" id="panel-vendedor" aria-labelledby="tab-vendedor" hidden>
+            <p class="role-panel__lead">Tiene su propio inventario y responde por él hasta que lo vende.</p>
+            <ul class="step__list">
+              <li>Vende escaneando, con varios métodos de pago</li>
+              <li>Inicia su turno con selfie y ubicación</li>
+              <li>Cuenta lo que le queda y cierra su liquidación</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="roles__device" aria-hidden="true">
+          <div class="phone">
+            <div class="phone__notch"></div>
+            <div class="phone__screens" id="role-screens">
+              <div class="scr is-active" data-role="admin">
+                <div class="app-bar"><span>Inventario</span><span class="sync">Al día</span></div>
+                <div class="seg"><span class="on">Por persona</span><span>Por sede</span><span>Camiones</span></div>
+                <ul class="people">
+                  <li><i class="av av--1"></i><span>Vendedor A<small>Sede norte</small></span><b>46</b></li>
+                  <li><i class="av av--2"></i><span>Vendedor B<small>Evento empresa</small></span><b>38</b></li>
+                  <li><i class="av av--3"></i><span>Vendedor C<small>Sede centro</small></span><b>52</b></li>
+                  <li><i class="av av--4"></i><span>Camión 2<small>En ruta</small></span><b>180</b></li>
+                  <li><i class="av av--4"></i><span>Bodega principal<small>Sede central</small></span><b>1.240</b></li>
+                </ul>
+                <div class="alert">2 diferencias de cierre esperan tu aprobación</div>
+              </div>
+              <div class="scr" data-role="bodega">
+                <div class="app-bar"><span>Bodega</span><span class="sync">Al día</span></div>
+                <div class="scan"><div class="scan__frame"><span></span></div><p class="scan__hint">Código leído</p></div>
+                <div class="card-row"><div class="thumb thumb--a"></div><div><strong>Ponqué vainilla 60 g</strong><small>Familia: ponqués</small></div></div>
+                <div class="field"><label>Cantidad</label><b>24</b></div>
+                <div class="field"><label>Vence</label><b>14 mar 2027</b></div>
+                <p class="scr__sub">Por alistar hoy</p>
+                <ul class="lines"><li><span>Cargue Camión 1</span><b>5 líneas</b></li></ul>
+              </div>
+              <div class="scr" data-role="conductor">
+                <div class="app-bar"><span>Mi ruta</span><span class="sync sync--off">Sin señal · guardado</span></div>
+                <p class="scr__sub">Camión 1 · hoy</p>
+                <ul class="lines">
+                  <li class="ok"><span>Empresa norte<em class="em-ok">Entregado · 3 canastas</em></span><b>8:10</b></li>
+                  <li class="ok"><span>Sede centro<em class="em-ok">Entregado · 2 canastas</em></span><b>9:05</b></li>
+                  <li class="warn pend"><span>Evento empresa<em>Entrega pendiente</em></span><b>10:30</b></li>
+                  <li><span>Sede norte<em class="em-soft">Recogida al cierre</em></span><b>17:30</b></li>
+                </ul>
+                <button class="app-btn" tabindex="-1">Registrar entrega</button>
+              </div>
+              <div class="scr" data-role="vendedor">
+                <div class="app-bar"><span>Mi turno</span><span class="sync">Al día</span></div>
+                <div class="kpis"><div><small>Mi stock</small><b>46</b></div><div><small>Meta de hoy</small><b>72%</b></div></div>
+                <div class="meter"><i style="width:72%"></i></div>
+                <p class="scr__sub">Mi inventario</p>
+                <ul class="risk">
+                  <li><span>Ponqué vainilla</span><b class="n">12</b></li>
+                  <li><span>Ponqué chocolate</span><b class="n">8</b></li>
+                  <li><span>Jugo naranja</span><b class="n">15</b></li>
+                </ul>
+                <button class="app-btn" tabindex="-1">Nueva venta</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Módulos -->
+    <section class="block modules" id="modulos">
+      <div class="wrap">
+        <header class="block__head">
+          <h2>Los módulos que ya están funcionando</h2>
+          <p>Cada uno tiene su parada en el recorrido de abajo.</p>
+        </header>
+        <ul class="mod-grid">
+          <li><a href="#paso-2"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg><h3>Inventario por persona y sede</h3><p>Saldos por vendedor, sede y camión, calculados desde un libro de movimientos que no se edita.</p></a></li>
+          <li><a href="#paso-0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/></svg><h3>Recepción con escáner</h3><p>Entradas con fecha de vencimiento, varios códigos por producto y familias de sabores.</p></a></li>
+          <li><a href="#paso-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><h3>Cargues y traslados</h3><p>Planear, alistar y confirmar; traslados entre vendedores y devoluciones a bodega.</p></a></li>
+          <li><a href="#paso-3"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6"/></svg><h3>Ventas en campo</h3><p>Escáner, descuentos, combos y varias formas de pago. Sin señal, la venta queda guardada.</p></a></li>
+          <li><a href="#paso-4"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9z"/><path d="M9 13l2 2 4-4"/></svg><h3>Cierres y descuadres</h3><p>Conteo contra el saldo teórico, arqueo de caja y aprobación de diferencias.</p></a></li>
+          <li><a href="#paso-5"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/></svg><h3>Tablero y análisis</h3><p>Ventas en vivo, ranking, riesgo de agotarse, horarios de venta y rentabilidad.</p></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Recorrido: un día de operación -->
+    <section class="tour" id="dia">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="wrap tour__head">
+        <h2>Un día de operación, de la bodega al cierre</h2>
+        <p>Baja y sigue el día. A la derecha, lo que ve cada persona en su celular.</p>
+      </div>
+
+      <div class="wrap tour__grid">
+        <div class="tour__steps">
+
+          <article class="step" id="paso-0" data-screen="0">
+            <p class="step__time"><time>6:00</time> Bodega recibe</p>
+            <h3>La mercancía entra escaneada, con su fecha de vencimiento.</h3>
+            <p>Bodega escanea cada producto y registra la fecha de vencimiento, o marca que no vence. Un producto puede tener varios códigos de barras, y los sabores de una misma familia comparten stock.</p>
+            <ul class="step__list">
+              <li>Catálogo con fotos, categorías y familias de sabores</li>
+              <li>Bajas por devolución a proveedor, sin borrar nada</li>
+              <li>Importación inicial desde Excel</li>
+            </ul>
+          </article>
+
+          <article class="step" id="paso-1" data-screen="1">
+            <p class="step__time"><time>7:00</time> Cargue de camiones</p>
+            <h3>El cargue se planea y bodega lo confirma antes de salir.</h3>
+            <p>Administración arma el cargue por categorías, viendo qué está por vencerse. Bodega alista, confirma o corrige cada línea, y desde ese momento las unidades pasan al inventario del camión o del vendedor.</p>
+            <ul class="step__list">
+              <li>Sugerencias de recargue a partir de lo vendido</li>
+              <li>Canastas de color por vendedor</li>
+              <li>Traslados entre vendedores y devoluciones a bodega</li>
+            </ul>
+          </article>
+
+          <article class="step" id="paso-2" data-screen="2">
+            <p class="step__time"><time>8:30</time> Inventario por persona</p>
+            <h3>Cada vendedor ve su stock. Administración ve el de todos.</h3>
+            <p>El inventario está segmentado por persona, por sede y por camión. Lo que un vendedor tiene es suyo hasta que lo venda o un administrador lo retire, así que cada diferencia tiene un responsable.</p>
+            <ul class="step__list">
+              <li>Empresas con varias sedes, puntos y eventos con meta diaria</li>
+              <li>Eventos en equipo con una canasta común</li>
+              <li>Entregas y recogidas registradas por el conductor</li>
+            </ul>
+          </article>
+
+          <article class="step" id="paso-3" data-screen="3">
+            <p class="step__time"><time>10:00</time> Venta en campo</p>
+            <h3>Vende con el escáner del celular, haya señal o no.</h3>
+            <p>El carrito se arma escaneando. El precio sale del catálogo, con descuentos y combos aplicados solos. Sin conexión la venta se guarda en el celular y sube cuando vuelve la señal.</p>
+            <ul class="step__list">
+              <li>Efectivo, transferencia con foto del comprobante, libranza y pago dividido</li>
+              <li>Código QR para transferencias</li>
+              <li>Recibo en tirilla de 80 mm o en PDF; las anulaciones quedan registradas</li>
+            </ul>
+          </article>
+
+          <article class="step" id="paso-4" data-screen="4">
+            <p class="step__time"><time>17:00</time> Cierre de turno</p>
+            <h3>El cierre se cuadra contra lo que debería haber.</h3>
+            <p>El vendedor cuenta lo que le queda y el sistema lo compara con el saldo teórico de ese momento. El arqueo de caja va en el mismo paso. Si la diferencia pasa el umbral, la aprueba un administrador.</p>
+            <ul class="step__list">
+              <li>Conteo de llegada y conteo final</li>
+              <li>Faltantes facturados al responsable</li>
+              <li>Liquidación sellada, con Excel y PDF del cierre</li>
+            </ul>
+          </article>
+
+          <article class="step" id="paso-5" data-screen="5">
+            <p class="step__time"><time>19:00</time> Administración revisa</p>
+            <h3>Las ventas del día se ven por punto, por vendedor y por producto.</h3>
+            <p>El tablero muestra las ventas en vivo por evento y el ranking del equipo. El análisis cruza el historial para ver qué se agota, a qué hora se vende y qué deja margen.</p>
+            <ul class="step__list">
+              <li>Demanda, riesgo de agotarse y horarios de venta</li>
+              <li>Rentabilidad con acceso restringido</li>
+              <li>Reunión del mes lista para presentar, en Excel o PDF</li>
+            </ul>
+          </article>
+
+        </div>
+
+        <div class="tour__device" aria-hidden="true">
+          <div class="phone" id="phone">
+            <div class="phone__notch"></div>
+            <div class="phone__screens">
+
+              <!-- 0 Recepción -->
+              <div class="scr is-active">
+                <div class="app-bar"><span>Recepción</span><span class="sync">Al día</span></div>
+                <div class="scan">
+                  <div class="scan__frame"><span></span></div>
+                  <p class="scan__hint">Código leído</p>
+                </div>
+                <div class="card-row">
+                  <div class="thumb thumb--a"></div>
+                  <div><strong>Ponqué vainilla 60 g</strong><small>Familia: ponqués</small></div>
+                </div>
+                <div class="field"><label>Cantidad</label><b>24</b></div>
+                <div class="field"><label>Vence</label><b>14 mar 2027</b></div>
+                <div class="field field--soft"><label>Lote</label><b>L-0312</b></div>
+                <button class="app-btn" tabindex="-1">Registrar entrada</button>
+              </div>
+
+              <!-- 1 Cargue -->
+              <div class="scr">
+                <div class="app-bar"><span>Cargue · Camión 1</span><span class="sync">Al día</span></div>
+                <p class="scr__sub">Planeado por administración</p>
+                <ul class="lines">
+                  <li class="ok"><span>Ponqué vainilla</span><b>48</b></li>
+                  <li class="ok"><span>Ponqué chocolate</span><b>36</b></li>
+                  <li class="warn"><span>Galleta avena <em>vence en 9 días</em></span><b>20</b></li>
+                  <li class="ok"><span>Jugo naranja</span><b>60</b></li>
+                  <li><span>Brownie</span><b>24</b></li>
+                </ul>
+                <div class="chips"><span class="chip chip--a">Canasta azul</span><span class="chip chip--b">Canasta verde</span></div>
+                <button class="app-btn" tabindex="-1">Confirmar cargue</button>
+              </div>
+
+              <!-- 2 Inventario por persona -->
+              <div class="scr">
+                <div class="app-bar"><span>Inventario</span><span class="sync">Al día</span></div>
+                <div class="seg"><span class="on">Por persona</span><span>Por sede</span><span>Camiones</span></div>
+                <ul class="people">
+                  <li><i class="av av--1"></i><span>Vendedor A<small>Sede norte</small></span><b>46</b></li>
+                  <li><i class="av av--2"></i><span>Vendedor B<small>Evento empresa</small></span><b>38</b></li>
+                  <li><i class="av av--3"></i><span>Vendedor C<small>Sede centro</small></span><b>52</b></li>
+                  <li><i class="av av--4"></i><span>Camión 2<small>En ruta</small></span><b>180</b></li>
+                </ul>
+                <div class="ledger">
+                  <p>Últimos movimientos</p>
+                  <div><span>Cargue · Vendedor A</span><b>+48</b></div>
+                  <div><span>Venta · Vendedor A</span><b class="neg">−2</b></div>
+                  <div><span>Traslado a Vendedor B</span><b class="neg">−6</b></div>
+                </div>
+              </div>
+
+              <!-- 3 Venta -->
+              <div class="scr">
+                <div class="app-bar"><span>Venta</span><span class="sync sync--off">Sin señal · guardado</span></div>
+                <ul class="cart">
+                  <li><span>2 × Ponqué vainilla</span><b>$7.000</b></li>
+                  <li><span>1 × Jugo naranja</span><b>$3.500</b></li>
+                  <li class="disc"><span>Combo mañana</span><b>−$1.000</b></li>
+                </ul>
+                <div class="total"><span>Total</span><b>$9.500</b></div>
+                <div class="pay">
+                  <span class="on">Efectivo</span><span>Transferencia</span><span>Libranza</span><span>Dividido</span>
+                </div>
+                <button class="app-btn" tabindex="-1">Cobrar e imprimir recibo</button>
+              </div>
+
+              <!-- 4 Cierre -->
+              <div class="scr">
+                <div class="app-bar"><span>Cierre de turno</span><span class="sync">Al día</span></div>
+                <table class="close">
+                  <thead><tr><th>Producto</th><th>Debería</th><th>Contó</th></tr></thead>
+                  <tbody>
+                    <tr><td>Ponqué vainilla</td><td>12</td><td>12</td></tr>
+                    <tr><td>Ponqué chocolate</td><td>8</td><td>8</td></tr>
+                    <tr class="diff"><td>Jugo naranja</td><td>15</td><td>13</td></tr>
+                    <tr><td>Brownie</td><td>6</td><td>6</td></tr>
+                  </tbody>
+                </table>
+                <div class="arq"><span>Arqueo de caja</span><b>Cuadra</b></div>
+                <div class="alert">Diferencia de 2 unidades enviada a aprobación</div>
+                <button class="app-btn" tabindex="-1">Sellar liquidación</button>
+              </div>
+
+              <!-- 5 Tablero -->
+              <div class="scr">
+                <div class="app-bar"><span>Tablero</span><span class="sync">En vivo</span></div>
+                <div class="kpis">
+                  <div><small>Ventas hoy</small><b>$4,8 M</b></div>
+                  <div><small>Unidades</small><b>1.126</b></div>
+                </div>
+                <p class="scr__sub">Ventas por hora</p>
+                <div class="bars">
+                  <i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:100%"></i><i style="--h:70%"></i><i style="--h:45%"></i><i style="--h:60%"></i><i style="--h:35%"></i>
+                </div>
+                <p class="scr__sub">Riesgo de agotarse</p>
+                <ul class="risk">
+                  <li><span>Jugo naranja</span><b>2 días</b></li>
+                  <li><span>Ponqué chocolate</span><b>4 días</b></li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+          <p class="device__note">Pantallas de ejemplo con datos ilustrativos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- La base -->
+    <section class="block base" id="base">
+      <div class="wrap">
+        <header class="block__head">
+          <h2>Lo que hay debajo de cada pantalla</h2>
+          <p>Estas reglas no se configuran: están en el corazón del sistema y son las que hacen que el inventario se pueda creer.</p>
+        </header>
+        <div class="pillars">
+          <div>
+            <h3>El inventario es un libro, no un número</h3>
+            <p>Nadie edita un saldo. Cada entrada, cargue, venta o ajuste es un movimiento que queda para siempre, y el saldo se calcula a partir de ellos.</p>
+          </div>
+          <div>
+            <h3>Funciona sin señal</h3>
+            <p>Todo se guarda primero en el celular. Cuando hay conexión, sube primero lo vendido y baja solo lo que cambió. El indicador “Al día” dice cuándo todo está sincronizado.</p>
+          </div>
+          <div>
+            <h3>Las diferencias se aprueban</h3>
+            <p>Un descuadre por encima del umbral no se corrige solo: queda pendiente hasta que un administrador lo revisa, con el acumulado por persona a la vista.</p>
+          </div>
+          <div>
+            <h3>Acceso controlado</h3>
+            <p>Cuentas creadas por administración, PIN en el celular con bloqueo por intentos, desbloqueo remoto y bitácora de accesos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block closing">
+      <div class="wrap closing__inner">
+        <h2>Te lo mostramos funcionando con tus productos.</h2>
+        <p>Una llamada de 30 minutos: nos cuentas cómo se mueve tu mercancía y te enseñamos el sistema con un ejemplo de tu operación.</p>
+        <div class="actions">
+          <a class="btn btn--light" href="https://wa.me/573196405681?text=Hola%2C%20quiero%20ver%20el%20software%20para%20distribuidoras%20funcionando" target="_blank" rel="noopener">Pedir una demo por WhatsApp</a>
+          <a class="btn btn--ghost-light" href="index.html">Volver al inicio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="assets/logo-mark-light-64.png" alt="" width="32" height="32">
+        <span>Three Bounds SAS</span>
+      </div>
+      <p>Software para operaciones que mueven mercancía. Colombia.</p>
+      <p>© 2026 Three Bounds. +57 319 640 5681</p>
+    </div>
+  </footer>
+
+  <script src="ui.js?v=2"></script>
+  <script src="producto.js?v=2"></script>
+</body>
+</html>

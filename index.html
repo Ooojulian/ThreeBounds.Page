@@ -1,386 +1,338 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Three Bounds | Automatización e IA para empresas que quieren liderar</title>
-    <meta name="description" content="Construimos software, agentes IA y sistemas de crecimiento para empresas en LATAM. De la idea al resultado medible.">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" href="assets/LogoThreeBounds.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Three Bounds | Software para operaciones logísticas</title>
+  <meta name="description" content="Software para empresas que mueven mercancía: inventario por persona, sede y camión, ventas en campo sin señal, cierres que cuadran y análisis. En operación diaria en Colombia.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Three Bounds">
+  <meta property="og:title" content="Three Bounds | Software para operaciones que mueven mercancía">
+  <meta property="og:description" content="Inventario por persona, sede y camión, ventas en campo sin señal y cierres que cuadran. En operación diaria en distribuidoras de Colombia.">
+  <meta property="og:image" content="https://www.threebounds.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://www.threebounds.com/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e6e8e4">
+  <link rel="icon" type="image/png" href="assets/favicon-mark.png">
+  <link rel="apple-touch-icon" href="assets/logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script>
+    // La intro del logo se muestra una vez por sesión y nunca con movimiento reducido
+    try {
+      if (!sessionStorage.getItem('tb-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro');
+      }
+    } catch (e) {}
+  </script>
+  <script type="importmap">
+    { "imports": {
+      "three": "./vendor/three/three.module.min.js",
+      "three/addons/": "./vendor/three/addons/"
+    } }
+  </script>
 </head>
-<body class="no-scroll">
+<body>
 
-    <!-- SPLASH SCREEN -->
-    <div id="splash-bg" class="splash-screen">
-        <img src="assets/LogoThreeBoundsDark.png" alt="ThreeBounds" id="splash-logo" class="splash-logo-img">
-        <p id="splash-text" class="splash-text">Three Bounds</p>
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash__brand" id="splash-brand">
+      <img src="assets/logo-mark.png" alt="" width="132" height="132">
+      <span>Three Bounds</span>
+    </div>
+  </div>
+
+  <a class="skip" href="#segmentos">Saltar al contenido</a>
+
+  <header class="nav" id="nav">
+    <a href="#inicio" class="nav__brand" aria-label="Three Bounds, inicio">
+      <img src="assets/logo-mark-96.png" alt="" width="44" height="44" id="nav-logo">
+      <span>Three Bounds</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="nav__links">
+        <li><a href="#recorrido">El recorrido</a></li>
+        <li><a href="#segmentos">Soluciones</a></li>
+        <li><a href="#casos">Casos</a></li>
+        <li><a href="#proceso">Cómo trabajamos</a></li>
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <a class="btn btn--small" href="https://wa.me/573196405681?text=Hola%2C%20quiero%20contarles%20c%C3%B3mo%20funciona%20mi%20operaci%C3%B3n" target="_blank" rel="noopener"><span class="hide-sm">Escribir por&nbsp;</span>WhatsApp</a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="menu" id="menu" hidden>
+    <ul>
+      <li><a href="#recorrido">El recorrido</a></li>
+      <li><a href="#segmentos">Soluciones</a></li>
+      <li><a href="distribuidoras.html">Software para distribuidoras</a></li>
+      <li><a href="#casos">Casos</a></li>
+      <li><a href="#proceso">Cómo trabajamos</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="menu__cta">
+      <a class="btn" href="https://wa.me/573196405681?text=Hola%2C%20quiero%20contarles%20c%C3%B3mo%20funciona%20mi%20operaci%C3%B3n" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+  </div>
+
+  <!-- Escena 3D fija detrás del recorrido -->
+  <div class="stage" id="stage" aria-hidden="true">
+    <canvas id="scene"></canvas>
+    <div class="stage__fallback"></div>
+  </div>
+
+
+  <!-- Índice de paradas: orienta y permite saltar -->
+  <nav class="stops" id="stops" aria-label="Paradas del recorrido">
+    <ol>
+      <li><a href="#parada-1"><span class="stops__n">1</span><span class="stops__t">Recepción</span></a></li>
+      <li><a href="#parada-2"><span class="stops__n">2</span><span class="stops__t">Bodega</span></a></li>
+      <li><a href="#parada-3"><span class="stops__n">3</span><span class="stops__t">Despacho</span></a></li>
+      <li><a href="#parada-4"><span class="stops__n">4</span><span class="stops__t">Venta</span></a></li>
+      <li><a href="#parada-5"><span class="stops__n">5</span><span class="stops__t">Datos</span></a></li>
+    </ol>
+    <a class="stops__skip" href="#segmentos"><span class="hide-sm">Ir a soluciones</span><span class="show-sm">Soluciones</span></a>
+  </nav>
+
+  <main>
+    <div class="story" id="recorrido">
+
+      <section class="chapter chapter--hero" id="inicio" data-step="0">
+        <div class="panel panel--hero">
+          <h1>Cada caja que mueves cuenta una historia. Hoy nadie la está leyendo.</h1>
+          <p class="lead">Hacemos software para empresas que reciben, guardan, despachan y venden mercancía. Seguimos cada producto desde que entra a tu bodega hasta que se convierte en una venta, y te decimos qué pasó en el camino.</p>
+          <div class="actions">
+            <a class="btn" href="#parada-1">Seguir la caja</a>
+            <a class="btn btn--ghost" href="#segmentos">Ver soluciones</a>
+          </div>
+        </div>
+        <p class="scroll-hint">Baja para seguir la caja amarilla</p>
+      </section>
+
+      <section class="chapter" id="parada-1" data-step="1">
+        <div class="panel">
+          <p class="stop"><span>Parada 1 de 5</span> Recepción</p>
+          <h2>La mercancía llega. Alguien la anota en un cuaderno.</h2>
+          <p>El proveedor dice que mandó 40 cajas. En bodega cuentan 38, o no cuentan. Desde ese momento tu inventario ya es una estimación.</p>
+          <div class="fix">
+            <h3>Módulo de recepción</h3>
+            <p>Escaneas el código de barras o QR y la entrada queda registrada en un solo paso, con proveedor, lote y fecha de vencimiento.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="parada-2" data-step="2">
+        <div class="panel">
+          <p class="stop"><span>Parada 2 de 5</span> Bodega</p>
+          <h2>El Excel dice que hay. La estantería dice que no.</h2>
+          <p>El stock se descuadra con cada movimiento que no queda registrado. Te enteras de que algo se venció cuando ya hay que botarlo.</p>
+          <div class="fix">
+            <h3>Inventario en tiempo real</h3>
+            <p>Cada entrada y salida queda en un libro de movimientos que nadie puede borrar. Sabes cuánto hay en bodega, en cada camión y en manos de cada vendedor, con la fecha de vencimiento a la vista.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="parada-3" data-step="3">
+        <div class="panel">
+          <p class="stop"><span>Parada 3 de 5</span> Despacho y ruta</p>
+          <h2>El camión sale cargado. Nadie sabe bien con qué.</h2>
+          <p>Lo que se cargó, lo que se entregó y lo que volvió quedan en papeles distintos. Cuando algo falta, nadie sabe en qué punto se perdió.</p>
+          <div class="fix">
+            <h3>Cargues y despacho</h3>
+            <p>El cargue se planea y bodega lo confirma antes de salir. El conductor registra entregas y recogidas, y cada unidad pasa al inventario de quien la recibe.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="parada-4" data-step="4">
+        <div class="panel">
+          <p class="stop"><span>Parada 4 de 5</span> Punto de venta</p>
+          <h2>Se vendieron 30. Se reportaron 22.</h2>
+          <p>Cuando los saldos se llevan a mano, cualquier diferencia se puede explicar. Y el cierre del día toma horas de cuadre.</p>
+          <div class="fix">
+            <h3>Ventas en campo</h3>
+            <p>Cada vendedor ve solo su stock, factura al precio real y el sistema descuenta el producto de inmediato. La liquidación del día se hace con un botón.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter" id="parada-5" data-step="5">
+        <div class="panel">
+          <p class="stop"><span>Parada 5 de 5</span> Lo que aprendes</p>
+          <h2>Con el recorrido completo, el siguiente pedido deja de ser una apuesta.</h2>
+          <p>Todo lo que pasó en las cuatro paradas anteriores se vuelve historia útil: qué se vende, dónde, en qué temporada y con qué margen.</p>
+          <div class="fix">
+            <h3>Tablero y análisis</h3>
+            <p>Ventas en vivo por punto, ranking de vendedores, productos en riesgo de agotarse, horarios de venta y rentabilidad. La reunión del mes sale lista en Excel o PDF.</p>
+          </div>
+        </div>
+      </section>
+
     </div>
 
-    <!-- NAVBAR -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#inicio" class="logo-link">
-                <img src="assets/LogoThreeBoundsDark.png" alt="ThreeBounds" id="nav-logo" class="nav-logo-img">
-            </a>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#problema">El problema</a></li>
-                <li><a href="#servicios">Servicios</a></li>
-                <li><a href="#proceso">Cómo trabajamos</a></li>
-                <li><a href="#casos">Casos reales</a></li>
-            </ul>
-            <a href="https://wa.me/573196405681?text=Hola%2C%20quiero%20saber%20c%C3%B3mo%20pueden%20ayudarme" target="_blank" rel="noopener" class="nav-cta">
-                Hablar con nosotros
-            </a>
-            <button class="hamburger" id="hamburger" aria-label="Menú">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
-    </nav>
+    <!-- Soluciones por segmento -->
+    <section class="block segments" id="segmentos">
+      <div class="tape" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="block__head">
+          <h2>Una sola base, adaptada a cómo se mueve tu mercancía</h2>
+          <p>Los módulos del recorrido son los mismos. Lo que cambia es el orden, las reglas y quién los usa. Empezamos por un segmento y lo hicimos funcionar de verdad antes de pasar al siguiente.</p>
+        </header>
 
-    <!-- HERO -->
-    <section id="inicio" class="hero-section">
-        <div class="hero-bg-grid"></div>
-        <div class="hero-orb hero-orb--1"></div>
-        <div class="hero-orb hero-orb--2"></div>
-        <div class="container hero-container">
-            <div class="hero-badge">
-                <span class="badge-dot"></span>
-                Agencia de tecnología · Colombia
-            </div>
-            <h1 class="hero-title">
-                Tu empresa pierde dinero<br>
-                <span class="hero-title--accent">haciendo a mano</span><br>
-                lo que puede automatizar.
-            </h1>
-            <p class="hero-sub">
-                Construimos software, agentes IA y sistemas digitales que liberan a tu equipo de tareas repetitivas y te ayudan a cerrar más clientes — sin contratar más gente.
-            </p>
-            <div class="hero-actions">
-                <a href="https://wa.me/573196405681?text=Hola%2C%20quiero%20saber%20c%C3%B3mo%20pueden%20ayudarme" target="_blank" rel="noopener" class="btn-primary">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.557 4.117 1.529 5.845L.057 23.267a.5.5 0 0 0 .676.597l5.652-2.01A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.66-.524-5.174-1.435l-.369-.22-3.815 1.358 1.234-3.696-.238-.381A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-                    Quiero una llamada gratuita
-                </a>
-                <a href="#casos" class="btn-ghost">Ver resultados reales →</a>
-            </div>
-            <div class="hero-social-proof">
-                <div class="proof-item">
-                    <strong>1</strong> cliente digitalizado 100%
-                </div>
-                <div class="proof-sep"></div>
-                <div class="proof-item">
-                    <strong>3x</strong> eficiencia operativa
-                </div>
-                <div class="proof-sep"></div>
-                <div class="proof-item">
-                    <strong>0</strong> procesos manuales
-                </div>
-            </div>
+        <div class="segment segment--live">
+          <div class="segment__status"><span class="dot"></span> En operación</div>
+          <div class="segment__body">
+            <h3>Distribuidoras de alimentos</h3>
+            <p>Bodega central, camiones y vendedores en puntos de venta y eventos, con productos que se vencen. Lo usa a diario <strong>Tu Lonchera</strong>, distribuidora en Colombia.</p>
+            <a class="btn btn--small segment__cta" href="distribuidoras.html">Recorrer el software</a>
+          </div>
+          <ul class="segment__modules" aria-label="Módulos">
+            <li>Inventario por persona y sede</li><li>Recepción con escáner</li><li>Ventas en campo</li><li>Cierres de turno</li><li>Funciona sin señal</li>
+          </ul>
         </div>
-        <div class="hero-scroll-hint">
-            <span>scroll</span>
-            <div class="scroll-line"></div>
+
+        <div class="segment">
+          <div class="segment__status"><span class="dot dot--case"></span> Caso entregado</div>
+          <div class="segment__body">
+            <h3>Transporte de carga</h3>
+            <p>Del papel al flujo digital completo: remisión, manifiesto y factura conectados, con visibilidad para todos los socios.</p>
+          </div>
+          <ul class="segment__modules" aria-label="Módulos">
+            <li>Documentos de despacho</li><li>Rutas</li><li>Facturación</li>
+          </ul>
         </div>
+
+        <div class="segment">
+          <div class="segment__status"><span class="dot dot--open"></span> A la medida</div>
+          <div class="segment__body">
+            <h3>Constructoras y ERP a la medida</h3>
+            <p>Materiales en bodega y en cada obra, compras, consumos por frente de trabajo y quién recibió qué. Si tu operación no cabe en un software genérico, construimos el sistema alrededor de tus procesos, sobre la misma base de inventario por movimientos y roles.</p>
+          </div>
+          <ul class="segment__modules" aria-label="Módulos">
+            <li>Inventario por obra</li><li>Compras</li><li>Consumos</li><li>ERP a la medida</li>
+          </ul>
+        </div>
+
+        <p class="segments__note">¿Quieres ver si aplica a tu empresa? <a href="https://wa.me/573196405681?text=Hola%2C%20mi%20empresa%20es%20de%20otro%20segmento%20y%20quiero%20ver%20si%20aplica" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+      </div>
     </section>
 
-    <!-- SECCIÓN PROBLEMA -->
-    <section id="problema" class="problem-section">
-        <div class="container">
-            <p class="section-eyebrow">// El problema real</p>
-            <h2 class="section-title">¿Tu equipo todavía hace <span class="text-accent">esto</span>?</h2>
-            <div class="pain-grid">
-                <div class="pain-card">
-                    <div class="pain-icon">⏳</div>
-                    <h3>Tareas repetitivas manuales</h3>
-                    <p>Copiar datos entre sistemas, hacer seguimiento por WhatsApp uno por uno, generar reportes a mano cada semana.</p>
-                </div>
-                <div class="pain-card">
-                    <div class="pain-icon">📉</div>
-                    <h3>Leads que se enfrían solos</h3>
-                    <p>Un cliente interesado te escribe y nadie responde en las primeras 2 horas. Ese cliente ya contrató con la competencia.</p>
-                </div>
-                <div class="pain-card">
-                    <div class="pain-icon">🧩</div>
-                    <h3>Sistemas que no se hablan</h3>
-                    <p>Tu CRM, tu facturación, tu inventario y tu WhatsApp viven en mundos separados. Tu equipo es el pegamento humano.</p>
-                </div>
-                <div class="pain-card">
-                    <div class="pain-icon">💸</div>
-                    <h3>Crecer = contratar más gente</h3>
-                    <p>Cada vez que sube el volumen, la solución es contratar. Pero el margen no aguanta y los errores se multiplican.</p>
-                </div>
+    <!-- Casos -->
+    <section class="block cases" id="casos">
+      <div class="wrap">
+        <header class="block__head">
+          <h2>Lo que ya entregamos</h2>
+        </header>
+
+        <article class="case">
+          <h3>Empresa de transporte de carga</h3>
+          <div class="case__grid">
+            <div>
+              <h4>Antes</h4>
+              <ul>
+                <li>Toda la operación en Excel y remisiones en papel</li>
+                <li>Cuatro socios sin una vista común del negocio</li>
+                <li>Errores y reprocesos por digitación manual</li>
+              </ul>
             </div>
-            <div class="problem-cta">
-                <p>Si alguno de estos te suena familiar, hay una solución más inteligente.</p>
-                <a href="https://wa.me/573196405681?text=Hola%2C%20tengo%20un%20problema%20en%20mi%20empresa%20y%20quiero%20ver%20c%C3%B3mo%20pueden%20ayudarme" target="_blank" rel="noopener" class="btn-outline">Hablemos de tu caso específico →</a>
+            <div>
+              <h4>Después</h4>
+              <ul>
+                <li>Plataforma con el flujo remisión, manifiesto y factura</li>
+                <li>Los cuatro socios la usan a diario</li>
+                <li>El 100% del flujo documental en digital</li>
+              </ul>
             </div>
-        </div>
+          </div>
+          <p class="case__fact"><strong>1 mes</strong> desde la primera conversación hasta el cierre del proyecto.</p>
+        </article>
+
+        <article class="case">
+          <h3>Gente Creativa</h3>
+          <div class="case__grid">
+            <div>
+              <h4>Antes</h4>
+              <ul>
+                <li>Documentos de operación en papel o Excel</li>
+                <li>Cada proceso se hacía distinto según quién lo hiciera</li>
+                <li>Horas perdidas buscando información</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Después</h4>
+              <ul>
+                <li>Plataforma interna con el 100% de la documentación digital</li>
+                <li>Flujos estandarizados con estado visible en tiempo real</li>
+                <li>Información centralizada, disponible para todo el equipo</li>
+              </ul>
+            </div>
+          </div>
+          <blockquote>
+            <p>“De cero a un ecosistema digital completo. Three Bounds diseñó nuestra identidad online y construyó la plataforma que digitalizó el 100% de nuestras operaciones documentales.”</p>
+            <footer>Gente Creativa</footer>
+          </blockquote>
+        </article>
+      </div>
     </section>
 
-    <!-- SECCIÓN SERVICIOS -->
-    <section id="servicios" class="services-section">
-        <div class="container">
-            <p class="section-eyebrow">// Lo que construimos</p>
-            <h2 class="section-title">Tres maneras de <span class="text-accent">transformar</span> tu operación</h2>
-            <p class="section-sub">No vendemos horas. Entregamos sistemas que trabajan por ti.</p>
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-number">01</div>
-                    <div class="service-icon-wrap">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-                    </div>
-                    <h3>Software a la medida</h3>
-                    <p>Plataformas y sistemas construidos exactamente para tus procesos. Sin plantillas genéricas. Sin pagar por funciones que no usas.</p>
-                    <ul class="service-list">
-                        <li>Desarrollo web y móvil completo</li>
-                        <li>Integraciones entre sistemas existentes</li>
-                        <li>Dashboards y reportes en tiempo real</li>
-                        <li>Infraestructura escalable en la nube</li>
-                    </ul>
-                    <div class="service-outcome">
-                        <span class="outcome-label">Resultado típico:</span>
-                        <span class="outcome-value">Digitalización 100% de operaciones</span>
-                    </div>
-                </div>
-                <div class="service-card service-card--featured">
-                    <div class="service-badge">Más solicitado</div>
-                    <div class="service-number">02</div>
-                    <div class="service-icon-wrap">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="1"/></svg>
-                    </div>
-                    <h3>Agentes IA que trabajan 24/7</h3>
-                    <p>Bots y agentes inteligentes que responden clientes, califican leads, generan documentos y automatizan flujos — sin descanso, sin errores humanos.</p>
-                    <ul class="service-list">
-                        <li>Atención al cliente automatizada (WhatsApp, web)</li>
-                        <li>Calificación y seguimiento de leads con IA</li>
-                        <li>Automatización de flujos con n8n / Make</li>
-                        <li>Agentes entrenados con tus datos propios</li>
-                    </ul>
-                    <div class="service-outcome">
-                        <span class="outcome-label">Resultado típico:</span>
-                        <span class="outcome-value">-70% tiempo en tareas operativas</span>
-                    </div>
-                </div>
-                <div class="service-card">
-                    <div class="service-number">03</div>
-                    <div class="service-icon-wrap">
-                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-                    </div>
-                    <h3>Sistemas de crecimiento</h3>
-                    <p>Embudos de venta, landing pages de alta conversión y automatizaciones de marketing que llenan tu pipeline sin depender de una agencia de pauta mes a mes.</p>
-                    <ul class="service-list">
-                        <li>Landing pages diseñadas para convertir</li>
-                        <li>Email marketing y secuencias automatizadas</li>
-                        <li>Seguimiento automático de prospectos</li>
-                        <li>Métricas y análisis de conversión</li>
-                    </ul>
-                    <div class="service-outcome">
-                        <span class="outcome-label">Resultado típico:</span>
-                        <span class="outcome-value">Más cierres con el mismo equipo</span>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <!-- Proceso -->
+    <section class="block process" id="proceso">
+      <div class="wrap">
+        <header class="block__head">
+          <h2>Cómo trabajamos</h2>
+          <p>Antes de escribir una línea de código, recorremos tu operación como recorrimos esta página.</p>
+        </header>
+        <ol class="steps">
+          <li>
+            <h3>Recorremos tu operación</h3>
+            <p>Una llamada de 30 minutos, o una visita a tu bodega, para ver dónde se pierde la información. No tiene costo.</p>
+          </li>
+          <li>
+            <h3>Te mostramos qué construir</h3>
+            <p>En 48 horas recibes un documento con los módulos, el tiempo y la inversión. Sin letra pequeña.</p>
+          </li>
+          <li>
+            <h3>Lo ponemos a funcionar</h3>
+            <p>Entregas cada semana, capacitación para tu equipo en campo y soporte cuando el sistema ya está en uso.</p>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <!-- SECCIÓN PROCESO -->
-    <section id="proceso" class="process-section">
-        <div class="container">
-            <p class="section-eyebrow">// Cómo trabajamos</p>
-            <h2 class="section-title">Sin reuniones eternas.<br><span class="text-accent">Sin sorpresas.</span></h2>
-            <p class="section-sub">Desde la primera llamada hasta el sistema funcionando, así es nuestro proceso.</p>
-            <div class="process-steps">
-                <div class="process-step">
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <h3>Diagnóstico gratuito</h3>
-                        <p>Una llamada de 30 minutos para entender tu operación, identificar dónde se pierde tiempo y dinero, y ver si somos el equipo adecuado para ti.</p>
-                        <span class="step-time">30 min · Sin compromiso</span>
-                    </div>
-                </div>
-                <div class="process-connector"></div>
-                <div class="process-step">
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <h3>Propuesta concreta</h3>
-                        <p>Te enviamos un documento con exactamente qué vamos a construir, cuánto tiempo toma y cuál es la inversión. Sin letra pequeña.</p>
-                        <span class="step-time">48 horas después</span>
-                    </div>
-                </div>
-                <div class="process-connector"></div>
-                <div class="process-step">
-                    <div class="step-number">3</div>
-                    <div class="step-content">
-                        <h3>Construcción y entrega</h3>
-                        <p>Trabajamos en sprints cortos. Cada semana ves avances reales. Al final recibes el sistema funcionando, documentado y con soporte incluido.</p>
-                        <span class="step-time">Resultados desde semana 1</span>
-                    </div>
-                </div>
-            </div>
-            <div class="process-cta">
-                <a href="https://wa.me/573196405681?text=Hola%2C%20quiero%20agendar%20el%20diagn%C3%B3stico%20gratuito" target="_blank" rel="noopener" class="btn-primary">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.557 4.117 1.529 5.845L.057 23.267a.5.5 0 0 0 .676.597l5.652-2.01A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.66-.524-5.174-1.435l-.369-.22-3.815 1.358 1.234-3.696-.238-.381A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-                    Agendar diagnóstico gratuito
-                </a>
-            </div>
+    <!-- Cierre -->
+    <section class="block closing" id="contacto">
+      <div class="wrap closing__inner">
+        <h2>Cuéntanos por dónde pasa tu mercancía.</h2>
+        <p>Te respondemos en menos de 2 horas en horario hábil.</p>
+        <div class="actions">
+          <a class="btn btn--light" href="https://wa.me/573196405681?text=Hola%2C%20quiero%20que%20recorran%20mi%20operaci%C3%B3n" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn btn--ghost-light" href="mailto:contacto@threebounds.com">contacto@threebounds.com</a>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- SECCIÓN CASOS REALES -->
-    <section id="casos" class="cases-section">
-        <div class="container">
-            <p class="section-eyebrow">// Resultados reales</p>
-            <h2 class="section-title">Casos <span class="text-accent">reales</span></h2>
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <div class="footer__brand">
+        <img src="assets/logo-mark-light-64.png" alt="" width="32" height="32">
+        <span>Three Bounds SAS</span>
+      </div>
+      <p>Software para operaciones que mueven mercancía. Colombia.</p>
+      <p>© 2026 Three Bounds. +57 319 640 5681</p>
+    </div>
+  </footer>
 
-            <div class="case-study">
-                <p class="case-client">Empresa de transporte de carga</p>
-                <div class="case-before-after">
-                    <div class="case-col case-col--before">
-                        <div class="case-label case-label--before">Antes</div>
-                        <ul class="case-list case-list--before">
-                            <li>Toda la operación en Excel y remisiones físicas en papel</li>
-                            <li>4 socios sin visibilidad centralizada del negocio</li>
-                            <li>Errores y reprocesos por digitación manual</li>
-                        </ul>
-                    </div>
-                    <div class="case-arrow">→</div>
-                    <div class="case-col case-col--after">
-                        <div class="case-label case-label--after">Después</div>
-                        <ul class="case-list case-list--after">
-                            <li>Plataforma digital de flujo operativo: remisión → manifiesto → factura</li>
-                            <li>Uso diario por los 4 socios</li>
-                            <li>Cierre del proyecto: 1 mes</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="case-metrics">
-                    <div class="case-metric">
-                        <span class="metric-num">100%</span>
-                        <span class="metric-desc">del flujo documental digitalizado</span>
-                    </div>
-                    <div class="case-metric">
-                        <span class="metric-num">1 mes</span>
-                        <span class="metric-desc">de cierre de venta</span>
-                    </div>
-                    <div class="case-metric">
-                        <span class="metric-num">$7.000.000</span>
-                        <span class="metric-desc">COP de inversión del cliente</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="case-study">
-                <p class="case-client">Gente Creativa</p>
-                <div class="case-before-after">
-                    <div class="case-col case-col--before">
-                        <div class="case-label case-label--before">Antes</div>
-                        <ul class="case-list case-list--before">
-                            <li>Toda la documentación en papel o Excel</li>
-                            <li>Procesos internos sin estandarizar</li>
-                            <li>Sin visibilidad del estado de proyectos</li>
-                            <li>Equipo perdiendo horas buscando información</li>
-                            <li>Sin presencia digital profesional</li>
-                        </ul>
-                    </div>
-                    <div class="case-arrow">→</div>
-                    <div class="case-col case-col--after">
-                        <div class="case-label case-label--after">Después</div>
-                        <ul class="case-list case-list--after">
-                            <li>Plataforma interna 100% digital</li>
-                            <li>Flujos estandarizados y automatizados</li>
-                            <li>Dashboard de proyectos en tiempo real</li>
-                            <li>Información centralizada, siempre disponible</li>
-                            <li>Identidad digital y web profesional</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="case-metrics">
-                    <div class="case-metric">
-                        <span class="metric-num">100%</span>
-                        <span class="metric-desc">operaciones digitalizadas</span>
-                    </div>
-                    <div class="case-metric">
-                        <span class="metric-num">3×</span>
-                        <span class="metric-desc">más eficiencia del equipo</span>
-                    </div>
-                    <div class="case-metric">
-                        <span class="metric-num">0</span>
-                        <span class="metric-desc">procesos manuales restantes</span>
-                    </div>
-                </div>
-                <div class="case-quote">
-                    <p>"De cero a un ecosistema digital completo. Three Bounds diseñó nuestra identidad online y construyó la plataforma que digitalizó el 100% de nuestras operaciones documentales."</p>
-                    <span class="quote-source">— Gente Creativa</span>
-                </div>
-            </div>
-
-            <div class="cases-footer">
-                <p>¿Quieres ser el próximo caso de éxito?</p>
-                <a href="https://wa.me/573196405681?text=Hola%2C%20vi%20sus%20casos%20de%20%C3%A9xito%20y%20quiero%20algo%20similar%20para%20mi%20empresa" target="_blank" rel="noopener" class="btn-outline">Quiero algo así para mi empresa →</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA FINAL -->
-    <section class="final-cta">
-        <div class="cta-bg-orb"></div>
-        <div class="container">
-            <p class="section-eyebrow">// ¿Listo para empezar?</p>
-            <h2 class="final-cta-title">La primera llamada<br><span class="text-accent">es gratis.</span></h2>
-            <p class="final-cta-sub">30 minutos para entender tu operación y mostrarte exactamente qué podemos hacer. Sin presión, sin venta agresiva.</p>
-            <div class="final-cta-actions">
-                <a href="https://wa.me/573196405681?text=Hola%2C%20quiero%20la%20llamada%20gratuita%20con%20Three%20Bounds" target="_blank" rel="noopener" class="btn-primary btn-xl">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.557 4.117 1.529 5.845L.057 23.267a.5.5 0 0 0 .676.597l5.652-2.01A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.66-.524-5.174-1.435l-.369-.22-3.815 1.358 1.234-3.696-.238-.381A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-                    Hablar por WhatsApp ahora
-                </a>
-                <a href="mailto:contacto@threebounds.com" class="btn-ghost">
-                    O escríbenos por email
-                </a>
-            </div>
-            <p class="cta-note">Respondemos en menos de 2 horas en horario hábil.</p>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-top">
-                <div class="footer-brand">
-                    <img src="assets/LogoThreeBoundsDark.png" alt="ThreeBounds" class="footer-logo">
-                    <p>Construimos tecnología que trabaja por tu empresa.</p>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-col">
-                        <span class="footer-col-title">Servicios</span>
-                        <a href="#servicios">Software a la medida</a>
-                        <a href="#servicios">Agentes IA</a>
-                        <a href="#servicios">Sistemas de crecimiento</a>
-                    </div>
-                    <div class="footer-col">
-                        <span class="footer-col-title">Empresa</span>
-                        <a href="#casos">Casos reales</a>
-                        <a href="#proceso">Cómo trabajamos</a>
-                        <a href="https://wa.me/573196405681" target="_blank" rel="noopener">Contacto</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p class="copyright">© 2026 Three Bounds. Todos los derechos reservados.</p>
-                <a href="https://wa.me/573196405681" target="_blank" rel="noopener" class="footer-wa">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.557 4.117 1.529 5.845L.057 23.267a.5.5 0 0 0 .676.597l5.652-2.01A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.66-.524-5.174-1.435l-.369-.22-3.815 1.358 1.234-3.696-.238-.381A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-                    +57 319 640 5681
-                </a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- WhatsApp flotante -->
-    <a href="https://wa.me/573196405681?text=Hola%2C%20quiero%20saber%20c%C3%B3mo%20pueden%20ayudarme" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.557 4.117 1.529 5.845L.057 23.267a.5.5 0 0 0 .676.597l5.652-2.01A11.944 11.944 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.89 0-3.66-.524-5.174-1.435l-.369-.22-3.815 1.358 1.234-3.696-.238-.381A9.944 9.944 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
-    </a>
-
-    <script src="main.js"></script>
+  <script src="intro.js?v=2"></script>
+  <script src="ui.js?v=2"></script>
+  <script type="module" src="main.js?v=2"></script>
 </body>
 </html>
