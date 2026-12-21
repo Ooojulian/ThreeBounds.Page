@@ -39,7 +39,10 @@ function init() {
   const PIXEL_BUDGET = 3.2e6;
   const pixelRatio = () => {
     const area = window.innerWidth * window.innerHeight;
-    return Math.max(0.75, Math.min(window.devicePixelRatio, 1.5, Math.sqrt(PIXEL_BUDGET / area)) * quality);
+    // Nunca por debajo de la resolución real de la pantalla (eso es lo que se ve pixelado).
+    // El ajuste solo recorta el extra de las pantallas de alta densidad.
+    const floor = Math.min(window.devicePixelRatio, 1);
+    return Math.max(floor, Math.min(window.devicePixelRatio, 1.5, Math.sqrt(PIXEL_BUDGET / area)) * quality);
   };
   renderer.setPixelRatio(pixelRatio());
   renderer.shadowMap.enabled = true;
